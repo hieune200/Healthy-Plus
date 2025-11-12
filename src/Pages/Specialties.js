@@ -2,11 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Navbar from '../Components/Navbar';
 import Footer from '../Components/Footer';
-import { useTranslation } from 'react-i18next';
+// translations not used in this page
 import '../Styles/Specialties.css';
 
 function Specialties(){
-  const { t } = useTranslation();
   const navigate = useNavigate();
 
   // form state
