@@ -1,0 +1,107 @@
+.card-modal {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  max-width: 400px;
+  width: 90%;
+  margin: 20px auto;
+}
+
+.card-modal h2 {
+  color: #2d3748;
+  font-size: 1.75rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.card-modal p {
+  color: #4a5568;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.card-number {
+  font-family: 'Courier New', monospace;
+  font-size: 1.75rem;
+  letter-spacing: 2px;
+  color: #2563eb;
+  text-align: center;
+  padding: 1rem;
+  background: #f8faff;
+  border-radius: 8px;
+  margin: 1.5rem 0;
+  border: 2px dashed #2563eb;
+  user-select: all;
+}
+
+.card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.card-btn {
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+  text-align: center;
+  border: none;
+}
+
+.btn-copy {
+  background: #2563eb;
+  color: white;
+}
+
+.btn-copy:hover {
+  background: #1d4ed8;
+}
+
+.btn-goto-login {
+  background: #4f46e5;
+  color: white;
+}
+
+.btn-goto-login:hover {
+  background: #4338ca;
+}
+
+.btn-register {
+  background: #059669;
+  color: white;
+}
+
+.btn-register:hover {
+  background: #047857;
+}
+
+.success-message {
+  color: #059669;
+  font-size: 0.875rem;
+  text-align: center;
+  margin-top: 0.5rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.success-message.show {
+  opacity: 1;
+}
+
+@media (max-width: 480px) {
+  .card-modal {
+    padding: 1.5rem;
+  }
+  
+  .card-number {
+    font-size: 1.5rem;
+  }
+}

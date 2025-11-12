@@ -1,0 +1,10 @@
+.ap-modal-backdrop{ position:fixed; left:0; top:0; right:0; bottom:0; background:rgba(7,20,40,0.35); display:flex; align-items:center; justify-content:center; z-index:9999 }
+.ap-modal{ background:#fff; padding:20px; border-radius:12px; width:520px; max-width:92%; box-shadow:0 18px 48px rgba(7,20,40,0.3); position:relative }
+.ap-close{ position:absolute; right:12px; top:10px; border:none; background:transparent; font-size:22px; cursor:pointer }
+.ap-modal h3{ margin:0 0 12px 0 }
+.ap-form label{ display:block; margin:8px 0; font-size:14px }
+.ap-form input, .ap-form textarea{ width:100%; padding:10px; border-radius:8px; border:1px solid #e6eef0; margin-top:6px }
+.ap-form textarea{ min-height:80px }
+.ap-actions{ display:flex; gap:10px; justify-content:flex-end; margin-top:12px }
+.ap-cancel{ background:transparent; border:1px solid #e6eef0; padding:8px 12px; border-radius:8px; cursor:pointer }
+.ap-submit{ background:linear-gradient(90deg,var(--brand-500),var(--brand-600)); color:var(--surface); padding:8px 14px; border-radius:8px; border:none; cursor:pointer }

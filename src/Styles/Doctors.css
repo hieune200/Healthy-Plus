@@ -1,15 +1,20 @@
 .doctor-section {
-    padding: 32px;
-    margin: 0 0 32px 0;
+    padding: 32px 20px;
+    margin: 0 auto 32px auto;
     text-align: center;
-    background-color: white;
+    background-color: transparent;
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    /* prevent decorative pseudo-element from creating horizontal scrollbar */
+    overflow-x: hidden;
 }
 .dt-title-content {
     margin: 0 0 64px 0;
 }
 .dt-title {
     font-family: 'Poppins', sans-serif;
-    font-size: 40px;
+    font-size: 42px;
     font-weight: bold;
     letter-spacing: .7px;
 }
@@ -31,7 +36,7 @@
     text-align: center;
     color: rgb(77, 75, 75);
     font-family: 'Rubik', sans-serif;
-    font-size: 20px;
+    font-size: 18px;
     letter-spacing: .8px;
     line-height: 1.8rem;
 }
@@ -45,43 +50,124 @@
     gap: 32px;
 }
 .dt-card {
-    width: 332px;
-    height: 400px;
+    width: 320px;
+    height: auto;
     gap: 32px;
-    text-align: left;
+    text-align: center;
     font-family: 'Rubik', sans-serif;
+    position: relative;
+    overflow: visible;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 26px 18px 22px;
+    box-shadow: 0 12px 30px rgba(7,20,40,0.04);
 }
+.dt-image-wrap{ position:relative; border-radius:20px; overflow:visible; display:flex; justify-content:center; align-items:center; margin:0 auto }
 .dt-card-img {
     width: 100%;
-    height: 275px;
-    padding: 16px 32px 0;
+    height: 160px;
+    display:block;
+    object-fit:cover;
     background-position: center;
     background-color: #DDE5F8;
-    border-radius: 20px;
+    border-radius: 12px;
 }
+
+/* Avatar circle (used for doctor initials or photo) */
+.dt-avatar{ display:flex; align-items:center; justify-content:center; width:100%; }
+.dt-avatar-circle{ width:112px; height:112px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; background: linear-gradient(180deg,#00A6CF 0%, #007FC0 100%); box-shadow: 0 12px 30px rgba(11,110,224,0.06); }
+.dt-avatar-initial{ color:#fff; font-weight:800; font-size:30px; font-family:'Poppins',sans-serif }
+.dt-avatar-photo{ width:112px; height:112px; border-radius:999px; object-fit:cover; display:block; box-shadow: 0 12px 30px rgba(7,20,40,0.06); border:6px solid rgba(255,255,255,1); }
+
+/* Make card body text centered under the avatar */
+.dt-card-body { padding: 12px 0 0 0; text-align:center }
+.dt-card-name { margin: 12px 0 0 0; font-size:20px; font-weight:700; letter-spacing: .7px; }
+.dt-card-title { margin: 6px 0 8px; color: var(--muted); font-family: 'Poppins', sans-serif; font-size:15px; letter-spacing: .7px; }
+.dt-card-body { padding: 12px 0 0 0 }
 .dt-card-name {
     margin: 12px 0 0 0;
-    font-size: 22px;
-    font-weight: bold;
+    font-size: 20px;
+    font-weight: 700;
     letter-spacing: .7px;
 }
 .dt-card-title {
     margin: 6px 0 8px;
-    color: #494949;
+    color: var(--muted);
     font-family: 'Poppins', sans-serif;
-    font-size: 18px;
+    font-size: 15px;
     letter-spacing: .7px;
 }
 .dt-card-stars {
-    font-size: 18px;
-    font-weight: bold;
+    font-size: 15px;
+    font-weight: 600;
     letter-spacing: .7px;
 }
+/* ensure stars in doctor cards are yellow when present, and outlines muted when empty */
+.dt-card-stars{ color: #FFC107 }
+.dt-card-stars svg{ /* ensure svg paths inherit the wrapper color for filled icons */
+    fill: currentColor; /* filled stars use currentColor */
+    stroke: currentColor; /* fallback for some icons */
+}
+.dt-card-stars svg[fill="none"]{ stroke: #CBD5E1 }
+.dt-card-stars svg[fill="currentColor"]{ stroke: #FFC107 }
 .dt-card-reviews {
     color: #5a5a5a;
     font-size: 18px;
     font-weight: bold;
     letter-spacing: .7px;
+}
+
+/* Overlay that appears on hover */
+.dt-card-overlay {
+    /* overlay positioned relative to .dt-image-wrap: cover the image completely */
+    position: absolute;
+    inset: 0; /* top:0; right:0; bottom:0; left:0 */
+    /* More transparent at top so the face shows through, stronger color toward bottom */
+    background: linear-gradient(180deg, var(--overlay-top) 0%, var(--overlay-mid) 55%, var(--overlay-bottom) 100%);
+    border-radius: inherit; /* use wrapper's rounding */
+    box-shadow: 0 12px 30px rgba(7,20,40,0.12);
+    transform: translateY(6%);
+    opacity: 0;
+    transition: transform 260ms cubic-bezier(.2,.9,.2,1), opacity 220ms ease;
+    z-index: 30;
+    overflow: hidden;
+    display: flex;
+    align-items: stretch;
+}
+.dt-card:hover .dt-card-overlay,
+.dt-card:focus-within .dt-card-overlay {
+    transform: translateY(0%);
+    opacity: 1;
+}
+.dt-overlay-inner{ padding:22px 24px; color: #fff; display:flex; flex-direction:column; justify-content:space-between; width:100% }
+    /* .dt-overlay-top{ } */
+.dt-overlay-bio{ font-size:15px; color:rgba(255,255,255,0.98); margin:0 0 10px; line-height:1.5; max-height:160px; overflow:hidden }
+.dt-overlay-list{ list-style:none; padding:0; margin:0; font-size:14px; color:rgba(255,255,255,0.98) }
+.dt-overlay-list li{ margin:8px 0 }
+.dt-overlay-list .spec-item{ display:flex; gap:10px; align-items:center }
+.dt-overlay-list .icon-circle{ width:34px; height:34px; min-width:34px; border-radius:50%; background:rgba(255,255,255,0.06); display:inline-flex; align-items:center; justify-content:center }
+.dt-overlay-list .icon-circle svg{ display:block }
+.dt-overlay-list .spec-item strong{ margin-right:6px; color:rgba(255,255,255,0.95) }
+.dt-overlay-list a{ color:rgba(255,255,255,0.98); text-decoration:none; border-bottom:1px solid transparent; transition:border-color .18s ease }
+.dt-overlay-list a:hover{ border-bottom-color:rgba(255,255,255,0.85) }
+.dt-overlay-cta{ display:inline-flex; gap:10px; align-items:center; padding:10px 22px; background: linear-gradient(90deg,var(--brand-500),var(--brand-600)); color: var(--surface); border-radius:999px; font-weight:700; text-decoration:none; box-shadow:0 12px 30px rgba(11,110,224,0.14); align-self:center }
+
+/* visible list CTA removed — overlay CTA remains */
+.dt-overlay-cta svg { display:block; width:18px; height:18px }
+
+/* make the overlay content vertically centered visually */
+.dt-card-overlay .dt-overlay-inner{ padding-top:26px; padding-bottom:26px }
+
+@media screen and (max-width: 760px) {
+    .dt-overlay-inner{ padding:16px }
+    .dt-overlay-bio{ font-size:14px }
+    .dt-overlay-cta{ padding:10px 20px }
+}
+
+/* overlay responsive height */
+@media screen and (max-width: 760px) {
+  .dt-card-overlay{ top: 16px; left: 16px; right: 16px; height: 260px; border-radius: 16px }
+  .dt-overlay-inner{ padding:14px }
 }
 /* Responsive */
 @media screen and (max-width: 700px) {
@@ -90,6 +176,191 @@
     }
     .dt-description {
         margin: 48px 0 0;
-        font-size: 18px;
+        font-size: 16px;
     }
+}
+
+/* decorative background for doctors section using available asset */
+.doctor-section::after{
+    /* subtle decorative image positioned to the right - reduced size to avoid visible edges */
+    content: '';
+    position: absolute;
+    right: -2%;
+    top: 8%;
+    width: 45%;
+    height: 84%;
+    background-image: url('../Assets/doctor-picture.png');
+    background-repeat: no-repeat;
+    background-position: right center;
+    background-size: contain;
+    opacity: 0.06;
+    filter: blur(0.6px) brightness(1.02);
+    pointer-events: none;
+    z-index: 0;
+}
+
+    /* If artifacts persist (visible dark edges), allow disabling the decorative image entirely */
+    .doctor-section.no-decor::after,
+    .doctor-section::after.disabled {
+        background-image: none !important;
+        display: none;
+    }
+
+    /* Re-enable decorative background with a soft mask to hide hard image edges.
+       The mask fades the graphic toward the page edge so no dark streaks are visible. */
+    .doctor-section::after {
+        content: '';
+        position: absolute;
+        right: -2%;
+        top: 8%;
+        width: 45%;
+        height: 84%;
+        background-image: url('../Assets/doctor-picture.png');
+        background-repeat: no-repeat;
+        background-position: right center;
+        background-size: cover;
+        opacity: 0.06;
+        filter: blur(2px) brightness(1.02) saturate(0.95);
+        pointer-events: none;
+        z-index: 0;
+        /* soft fade toward the page edge to hide any visible image border */
+        -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 100%);
+        mask-image: linear-gradient(to left, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 100%);
+    }
+
+/* Accordion combined doctor list - redesigned for cleaner cards */
+.dt-accordion{ display:flex; flex-direction:column; gap:18px; max-width:1100px; margin:0 auto; box-sizing:border-box }
+.dt-accordion-item{ background:transparent; border-radius:16px; overflow:visible }
+.dt-accordion-item .dt-accordion-header{
+    display:flex;
+    gap:20px;
+    align-items:center;
+    width:100%;
+    padding:22px;
+    background:#ffffff;
+    border-radius:16px;
+    text-align:left;
+    border:1px solid rgba(7,20,40,0.04);
+    box-shadow: 0 10px 30px rgba(7,20,40,0.06);
+    transition: transform .18s ease, box-shadow .18s ease;
+    min-height:110px;
+}
+.dt-accordion-item:hover .dt-accordion-header{ transform: translateY(-4px); box-shadow: 0 18px 40px rgba(7,20,40,0.08) }
+
+.dt-acc-photo{ width:96px; height:96px; object-fit:cover; border-radius:14px; display:block; flex-shrink:0; border:4px solid #fff; box-shadow:0 8px 20px rgba(7,20,40,0.06) }
+.dt-accordion-header .dt-accordion-left{ flex:0 0 auto }
+.dt-accordion-header .dt-accordion-main{ flex:1 1 auto; min-width:0 }
+.dt-acc-name{ margin:0; font-size:22px; font-family:'Poppins',sans-serif; font-weight:700 }
+.dt-acc-row{ display:flex; align-items:center; justify-content:space-between; gap:12px }
+.dt-acc-sub{ color:var(--muted); margin-top:6px; font-size:14px }
+
+/* small preview shown on hover; hidden by default and when item is open */
+.dt-acc-preview{
+    margin-top:8px;
+    color:#475569;
+    font-size:13px;
+    line-height:1.4;
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    transition: max-height .28s cubic-bezier(.2,.9,.2,1), opacity .18s ease;
+}
+/* show preview on hover (desktop) */
+.dt-accordion-item:hover .dt-acc-preview{ max-height:120px; opacity:1 }
+/* show preview when preview-open class set (touch behavior) */
+.dt-accordion-item.preview-open .dt-acc-preview{ max-height:120px; opacity:1 }
+
+/* preview badge for touch devices */
+.dt-preview-badge{ display:none; margin-left:8px; background: rgba(0,0,0,0.06); color: #05445E; padding:6px 10px; border-radius:999px; font-weight:700; font-size:12px }
+.touch-enabled .dt-preview-badge{ display:inline-flex; align-items:center }
+
+/* enhance preview content: small heading line for experience & specialties */
+.dt-acc-preview .preview-meta{ display:block; font-weight:700; color:#0f172a; margin-bottom:6px; font-size:13px }
+.dt-acc-preview .preview-meta span{ font-weight:600; color:#0b6ee0 }
+
+/* right column: rating + action */
+.dt-accordion-right{ flex:0 0 200px; display:flex; flex-direction:column; align-items:flex-end; gap:8px }
+.dt-rating-number{ font-size:20px; font-weight:800; color:#0f172a }
+.dt-acc-stars{ display:inline-flex; gap:6px; align-items:center }
+/* make accordion/list stars follow the rating color (yellow) */
+.dt-acc-stars{ color: #FFC107 }
+.dt-acc-stars svg{ fill: currentColor; stroke: currentColor }
+.dt-acc-count{ color:#6b7280; margin-left:8px; font-size:14px }
+.dt-acc-cta{ display:inline-flex; align-items:center; gap:8px; padding:8px 14px; background: linear-gradient(90deg,var(--brand-500),var(--brand-600)); color:#ffffff; font-weight:700; border-radius:999px; text-decoration:none; box-shadow: 0 8px 22px rgba(11,110,224,0.12); }
+.dt-acc-cta:hover{ transform: translateY(-2px); box-shadow: 0 14px 36px rgba(11,110,224,0.14) }
+
+/* header toggle - make it match the visible pill CTA so every doctor header looks the same */
+.dt-acc-toggle{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:8px 14px;
+    background: linear-gradient(90deg,var(--brand-500),var(--brand-600));
+    color:#ffffff;
+    font-weight:700;
+    border-radius:999px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 8px 22px rgba(11,110,224,0.12);
+    transition: transform .12s ease, box-shadow .12s ease;
+}
+.dt-acc-toggle:hover{ transform: translateY(-2px); box-shadow: 0 14px 36px rgba(11,110,224,0.14) }
+
+/* star icons wrapper inside header */
+.dt-acc-star-icons{ display:inline-flex; gap:4px; vertical-align:middle }
+
+/* Accordion body / details */
+.dt-acc-bio{ background:#fff; padding:12px; border-radius:10px; box-shadow:0 6px 20px rgba(7,20,40,0.04) }
+.dt-acc-grid{ display:grid; grid-template-columns: 1fr 320px; gap:18px; margin-top:12px }
+.dt-acc-col h5{ margin:0 0 8px 0 }
+.spec-list{ display:flex; gap:8px; flex-wrap:wrap }
+.contact-list{ display:flex; flex-direction:column; gap:8px }
+.contact-item{ display:flex; gap:8px; align-items:center }
+.dt-acc-actions{ display:flex; gap:10px; align-items:center }
+.dt-book-btn{ display:inline-flex; align-items:center; gap:8px; padding:10px 14px; background: linear-gradient(90deg,var(--brand-500),var(--brand-600)); color:var(--surface); border-radius:10px; text-decoration:none; font-weight:700; box-shadow: 0 10px 26px rgba(11,110,224,0.12); transition: transform .12s ease, box-shadow .12s ease }
+.dt-book-btn:hover{ transform:translateY(-3px); box-shadow: 0 16px 36px rgba(11,110,224,0.16) }
+.dt-acc-link{ display:inline-flex; align-items:center; gap:8px; margin-top:0; color:var(--brand-600); text-decoration:none; padding:8px 12px; border-radius:999px; font-weight:700; background: rgba(11,110,224,0.06); }
+.dt-acc-link:hover{ background: rgba(11,110,224,0.09); transform: translateY(-1px) }
+.acc-arrow{ display:inline-block; margin-left:6px; transform:translateY(1px); font-weight:700 }
+
+@media screen and (max-width: 760px){
+    .dt-acc-actions{ flex-direction:column; width:100% }
+    .dt-book-btn, .dt-acc-link, .dt-acc-cta, .dt-acc-toggle{ width:100%; justify-content:center }
+    .dt-accordion-right{ flex:0 0 auto; align-items:flex-start }
+    .dt-accordion-header{ padding:16px }
+    .dt-acc-photo{ width:72px; height:72px }
+}
+
+.recent-reviews{ margin-top:8px; display:flex; flex-direction:column; gap:8px }
+.recent-review{ background:#fff; padding:8px; border-radius:8px; box-shadow:0 6px 18px rgba(7,20,40,0.04) }
+.recent-review .rr-head{ display:flex; gap:8px; align-items:center; justify-content:space-between }
+.recent-review .rr-date{ color:#6b7280; font-size:12px }
+.recent-review .rr-stars svg{ color:#FFC107; margin-top:6px }
+.recent-review .rr-text{ margin-top:6px; color:#374151 }
+
+/* Force any inner SVG shapes (path, polygon, circle) to inherit currentColor so stars render yellow */
+.dt-card-stars svg path,
+.dt-card-stars svg polygon,
+.dt-card-stars svg circle,
+.dt-acc-stars svg path,
+.dt-acc-stars svg polygon,
+.dt-acc-stars svg circle,
+.recent-review .rr-stars svg path,
+.recent-review .rr-stars svg polygon,
+.recent-review .rr-stars svg circle {
+    fill: currentColor !important;
+    stroke: currentColor !important;
+}
+
+.dt-book-btn{ display:inline-block; margin-top:10px; padding:10px 14px; background: linear-gradient(90deg,var(--brand-500),var(--brand-600)); color:var(--surface); border-radius:10px; text-decoration:none; font-weight:700 }
+
+/* typography polish */
+.dt-acc-name{ font-size:22px; letter-spacing:0.2px }
+.dt-acc-sub{ color:#4b5563; font-size:14px }
+
+@media screen and (max-width: 900px){
+    .dt-acc-grid{ grid-template-columns: 1fr }
+    .dt-acc-photo{ width:80px; height:80px }
 }

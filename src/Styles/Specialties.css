@@ -1,0 +1,113 @@
+.specialties-page { background: #fff; }
+.specialties-top { display: grid; grid-template-columns: 1fr 2fr; gap: 32px; align-items: start; padding: 48px 0; }
+.specialties-top .top-left { padding-right: 20px }
+.top-heading { font-size: 42px; color: #0b5cc4; margin: 0 0 12px 0; font-weight:800 }
+.top-intro { color: #6b7280; line-height:1.8; max-width:520px }
+.top-grid { display:grid; grid-template-columns: repeat(3,1fr); gap:20px }
+.top-grid .card { display:block; height:200px; border-radius:8px; background-size:cover; background-position:center; position:relative; overflow:hidden; text-decoration:none }
+.top-grid .card-overlay { position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.45)); display:flex; align-items:flex-end; padding:16px }
+.card-title { color:#fff; font-size:22px; font-weight:700 }
+/* default compact overlay (only title visible) */
+.top-grid .card-overlay { display:flex; flex-direction:column; justify-content:flex-end; height:72px; transition:all .32s ease; }
+.top-grid .card-overlay .card-desc{ display:none }
+
+/* hover: expand overlay to full height and show description + CTA */
+.top-grid .card:hover .card-overlay{ height:100%; top:0; bottom:0; background: linear-gradient(180deg, rgba(11,92,196,0.92), rgba(6,52,114,0.92)); align-items:flex-start; padding:28px }
+.top-grid .card:hover .card-overlay .card-desc{ display:block; color: rgba(255,255,255,0.95); margin-top:8px; font-size:14px; line-height:1.6; max-width:72% }
+
+/* move the action links into overlay area visually on hover */
+.card-wrap .card-actions{ position:absolute; left:16px; right:16px; bottom:16px; display:flex; justify-content:space-between; gap:8px; opacity:0; transform:translateY(8px); transition:all .24s ease }
+.card-wrap:hover .card-actions{ opacity:1; transform:translateY(0) }
+.detail-link, .doctors-link{ padding:8px 12px; border-radius:999px; font-weight:700; font-size:13px }
+.detail-link{ background: rgba(255,255,255,0.95); color:#0b5cc4 }
+.doctors-link{ background: transparent; border:1px solid rgba(255,255,255,0.18); color:#fff }
+
+/* accessibility: ensure hover effects degrade on touch */
+@media (hover: none){
+  .top-grid .card-overlay{ height:100% !important }
+  .card-wrap .card-actions{ opacity:1; transform:none }
+  .top-grid .card-overlay .card-desc{ display:block }
+}
+/* new card wrap and actions */
+.card-wrap { position:relative; }
+.card-desc { display:block; color:rgba(255,255,255,0.9); font-size:13px; margin-top:6px; opacity:0.95 }
+.card-actions { display:flex; gap:10px; justify-content:space-between; margin-top:8px }
+.card-actions .detail-link, .card-actions .doctors-link { font-size:13px; text-decoration:none; padding:6px 10px; border-radius:8px; }
+.card-actions .detail-link { background: rgba(255,255,255,0.95); color:#0b5cc4; font-weight:700 }
+.card-actions .doctors-link { background: rgba(255,255,255,0.14); color:#fff; border:1px solid rgba(255,255,255,0.12) }
+.card-wrap .card { height:220px }
+
+.specialties-alpha { margin-top: 28px; padding: 48px 0; background: linear-gradient(135deg,#9fd6dd 0%, #79b7c6 50%, #6ea9b8 100%); color:#fff }
+.specialties-alpha .alpha-inner { max-width:1200px; margin:0 auto }
+.alpha-title { font-size:40px; font-weight:800; margin:0 0 18px 0 }
+.alpha-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:28px }
+.alpha-col { border-left:1px solid rgba(255,255,255,0.12); padding-left:18px }
+.alpha-letter { font-weight:800; font-size:18px; margin-bottom:8px }
+.alpha-col ul { list-style:none; padding:0; margin:0 }
+.alpha-col li { margin:8px 0 }
+.alpha-col a { color:rgba(255,255,255,0.95); text-decoration:none; font-weight:600 }
+
+/* Booking section */
+.booking-section { padding: 36px 0 }
+.booking-inner { display:flex; gap:24px; align-items:center }
+.booking-inner.compact { display:flex; gap:24px; align-items:stretch }
+.booking-left { flex:1 }
+/* make the right image align horizontally with the compact form and fill its column */
+.booking-right.vertical-image { flex:0 0 48%; max-width:48%; display:flex; align-items:stretch }
+.booking-right.vertical-image img { width:100%; height:100%; object-fit:cover; border-radius:12px }
+.compact-form .form-content { padding:14px; border-radius:10px; max-width:640px }
+.compact-form .form-content input[type="text"], .compact-form .form-content input[type="email"], .compact-form .form-content input[type="date"], .compact-form .form-content select { padding:10px }
+.compact-form .form-content .half { width:48% }
+.muted { color:#6b7280; margin-top:6px }
+.booking-left h3{ margin:0; font-size:26px }
+.booking-left p{ margin:8px 0 0 0; color:#374151 }
+.booking-right { flex:1 }
+.form-content { background:#fff; padding:18px; border-radius:12px; box-shadow:0 6px 20px rgba(2,6,23,0.06) }
+.form-content .row { margin-bottom:12px }
+.form-content label { display:block }
+.form-content input[type="text"], .form-content input[type="email"], .form-content input[type="date"], .form-content select { width:100%; padding:12px; border-radius:8px; border:1px solid #e5e7eb }
+.form-content .half { width:48%; display:inline-block }
+.form-content .small-row .half { width:48%; display:inline-block }
+.form-content .gender-row { display:flex; gap:8px; align-items:center }
+.register-btn { background:var(--brand-500); color:#fff; padding:10px 18px; border-radius:8px; border:none }
+
+/* make the booking-right image fit nicely */
+.booking-right img { width:100%; border-radius:12px; display:block }
+
+@media (max-width:900px){
+  .booking-inner { flex-direction:column; align-items:stretch }
+  .quick-booking { flex-direction:column; align-items:stretch }
+  .quick-booking input, .quick-booking select { width:100% }
+  .booking-right.vertical-image { width:100%; flex-basis:auto }
+  .booking-right.vertical-image img { height:260px }
+}
+
+@media (max-width:1000px){
+  .specialties-top { grid-template-columns: 1fr; }
+  .top-grid { grid-template-columns: repeat(2,1fr); }
+  .alpha-grid { grid-template-columns: repeat(2,1fr) }
+}
+@media (max-width:600px){
+  .top-grid { grid-template-columns: 1fr }
+  .alpha-grid { grid-template-columns: 1fr }
+  .top-heading { font-size:32px }
+}
+
+/* Specialty detail page styles */
+.specialty-hero { background-size:cover; background-position:center; padding:80px 0; border-radius:8px; margin:24px 0 }
+.specialty-hero-inner h1{ color:#fff; font-size:36px; margin:0 }
+.specialty-hero-inner .lead{ color:#f1f5f9; margin-top:10px }
+.specialty-content .content-grid{ display:grid; grid-template-columns: 2fr 1fr; gap:24px; align-items:start; padding:36px 0 }
+.main-col .specialty-bullets{ list-style:disc; margin-left:20px }
+.image-gallery{ display:flex; gap:12px; margin-top:12px }
+.image-gallery img{ width:48%; border-radius:8px }
+.side-col .card{ background:#fff; padding:14px; border-radius:8px; box-shadow:0 6px 18px rgba(2,6,23,0.06); margin-bottom:16px }
+.cta-row{ display:flex; gap:12px; margin-top:18px }
+.btn{ padding:10px 14px; border-radius:8px; text-decoration:none; display:inline-block }
+.btn-primary{ background:var(--brand-500); color:#fff; border:none }
+.btn-outline{ background:#fff; border:1px solid #e5e7eb; color:#111 }
+
+@media (max-width:900px){
+  .specialty-content .content-grid{ grid-template-columns: 1fr }
+  .image-gallery img{ width:100% }
+}

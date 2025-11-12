@@ -5,7 +5,7 @@
 /* Title */
 .legal-siteTitle a {
     text-decoration: none;
-    color: #1A8EFD;
+    color: var(--brand-500);
     font-size: 48px;
     letter-spacing: .8px;
 }
@@ -38,6 +38,38 @@
     font-size: 18px;
     letter-spacing: .8px;
     line-height: 1.8rem;
+}
+/* New layout styles */
+.legal-hero{ /* background image set inline to avoid webpack url resolving */ background-size:cover; background-position:center; padding:64px 0; position:relative }
+.legal-hero-overlay{ background: linear-gradient(180deg, rgba(11,88,196,0.72), rgba(11,88,196,0.32)); padding:48px 0 }
+.legal-hero-inner{ color:#fff; text-align: center; /* center hero title */ }
+.legal-hero-title{ margin:0; font-size:40px; font-weight:800; color: #fff }
+.legal-hero-sub{ margin:6px 0 0 0; opacity:0.95; font-size:16px }
+
+.legal-content{ display:flex; gap:32px; margin:28px auto; max-width:1200px }
+.legal-main{ flex:1 1 0 }
+.legal-aside{ width:300px; flex:0 0 300px; display:flex; flex-direction:column; gap:18px }
+.legal-section-block{ margin-bottom:28px; background:#fff; padding:18px 22px; border-radius:12px; box-shadow: 0 8px 30px rgba(15,30,60,0.04) }
+.legal-card{ background:#fff; padding:16px; border-radius:12px; box-shadow: 0 8px 30px rgba(15,30,60,0.04) }
+.legal-card-title{ margin:0 0 8px 0; font-weight:700 }
+.legal-nav{ display:flex; flex-direction:column; gap:8px }
+.legal-nav a{ color:var(--brand-500); text-decoration:none; font-weight:600 }
+.legal-card-note{ margin-top:10px; opacity:0.85; font-size:14px }
+.legal-cta .btn-primary{ display:inline-block; background:var(--brand-500); color:#fff; padding:10px 14px; border-radius:8px; text-decoration:none; font-weight:700 }
+
+.legal-detail{ margin-top:12px; background:#fbfdff; padding:12px; border-radius:8px; font-size:15px; color:#374151 }
+.legal-detail h4{ margin:6px 0; font-size:16px }
+.legal-detail ul{ margin:8px 0 0 18px }
+.legal-main .legal-section-block { text-align: left }
+
+.legal-footer{ margin-top:30px; padding:22px 0; text-align:center; color:#556; }
+
+@media (max-width:900px){
+    .legal-content{ flex-direction:column }
+    .legal-aside{ width:100%; order:2 }
+    .legal-main{ order:1 }
+    /* keep hero centered on small screens for readability */
+    .legal-hero-inner{ text-align:center }
 }
 /* Footer */
 .legal-footer {

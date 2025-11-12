@@ -1,0 +1,24 @@
+/* Remove underlines from all news-related links */
+.news-card a,
+.news-list-title a,
+.news-list-card a,
+.side-link,
+.article-title a,
+.news-title a,
+.news-read,
+.news-list-title {
+    text-decoration: none !important;
+    color: inherit;
+}
+
+/* Add hover effect without underline */
+.news-card a:hover,
+.news-list-title a:hover,
+.news-list-card a:hover,
+.side-link:hover,
+.article-title a:hover,
+.news-title a:hover,
+.news-read:hover {
+    color: var(--brand-500);
+    transition: color 0.2s ease;
+}

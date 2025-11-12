@@ -1,0 +1,96 @@
+{
+  "vi": {
+    "common_questions": [
+      {
+        "q": "Làm sao để đặt lịch khám?",
+        "a": "Để đặt lịch khám, bạn có thể:\n1. Đăng nhập vào tài khoản\n2. Chọn menu \"Đặt lịch khám\"\n3. Chọn bác sĩ và thời gian phù hợp\n4. Xác nhận thông tin và đặt lịch"
+      },
+      {
+        "q": "Làm thế nào để xem lịch sử khám?",
+        "a": "Bạn có thể xem lịch sử khám bằng cách:\n1. Đăng nhập vào tài khoản\n2. Vào trang cá nhân\n3. Chọn mục \"Lịch sử khám\""
+      },
+      {
+        "q": "Làm sao để hủy lịch khám?",
+        "a": "Để hủy lịch khám đã đặt:\n1. Đăng nhập vào tài khoản\n2. Vào mục \"Lịch hẹn của tôi\"\n3. Chọn lịch hẹn cần hủy\n4. Nhấn nút \"Hủy lịch hẹn\""
+      },
+      {
+        "q": "Các hình thức thanh toán được chấp nhận?",
+        "a": "Chúng tôi chấp nhận các hình thức thanh toán:\n- Tiền mặt\n- Thẻ ngân hàng\n- Chuyển khoản\n- Ví điện tử (Momo, ZaloPay)\n- Thanh toán qua BHYT"
+      },
+      {
+        "q": "Thời gian làm việc của phòng khám?",
+        "a": "Thời gian làm việc của chúng tôi:\n- Thứ 2 - Thứ 6: 7:30 - 17:00\n- Thứ 7: 7:30 - 12:00\n- Chủ nhật: Nghỉ"
+      },
+      {
+        "q": "Làm sao để đăng ký tài khoản?",
+        "a": "Để đăng ký tài khoản mới:\n1. Chọn nút \"Đăng ký\" trên menu\n2. Điền thông tin cá nhân\n3. Xác nhận email\n4. Hoàn tất đăng ký"
+      },
+      {
+        "q": "Cách xem thông tin bác sĩ?",
+        "a": "Để xem thông tin chi tiết về bác sĩ:\n1. Vào mục \"Đội ngũ bác sĩ\"\n2. Chọn bác sĩ bạn quan tâm\n3. Xem thông tin chi tiết về chuyên môn và kinh nghiệm"
+      },
+      {
+        "q": "Quy trình khám bệnh như thế nào?",
+        "a": "Quy trình khám bệnh gồm các bước:\n1. Đặt lịch khám trước\n2. Đến đúng giờ hẹn\n3. Làm thủ tục tại quầy tiếp nhận\n4. Chờ đến lượt khám\n5. Khám với bác sĩ\n6. Nhận đơn thuốc/chỉ định\n7. Thanh toán và lấy thuốc"
+      },
+      {
+        "q": "Có khám bảo hiểm y tế không?",
+        "a": "Có, chúng tôi có khám bảo hiểm y tế. Bạn cần mang theo:\n- Thẻ BHYT còn hạn\n- CMND/CCCD\n- Giấy chuyển viện (nếu có)"
+      },
+      {
+        "q": "Địa chỉ phòng khám ở đâu?",
+        "a": "Địa chỉ phòng khám: 123 Nguyễn Văn A, Quận 1, TP.HCM\nCác phương tiện đi đến:\n- Xe buýt: các tuyến 1, 2, 3\n- Taxi, Grab\n- Có bãi đậu xe rộng rãi"
+      }
+    ],
+    "greeting": "Xin chào! Tôi là trợ lý ảo của Health+. Tôi có thể giúp gì cho bạn?",
+    "default_response": "Xin lỗi, tôi không hiểu câu hỏi của bạn. Bạn có thể nêu rõ hơn hoặc hỏi về các vấn đề khác như đặt lịch khám, xem thông tin bác sĩ, hay các dịch vụ khám chữa bệnh.",
+    "farewell": "Cảm ơn bạn đã trò chuyện! Nếu cần hỗ trợ thêm, đừng ngần ngại liên hệ lại nhé."
+  },
+  "en": {
+    "common_questions": [
+      {
+        "q": "How to make an appointment?",
+        "a": "To make an appointment:\n1. Login to your account\n2. Select \"Book Appointment\"\n3. Choose doctor and preferred time\n4. Confirm details and book"
+      },
+      {
+        "q": "How to view medical history?",
+        "a": "You can view your medical history by:\n1. Logging into your account\n2. Going to your profile\n3. Selecting \"Medical History\""
+      },
+      {
+        "q": "How to cancel an appointment?",
+        "a": "To cancel a booked appointment:\n1. Login to your account\n2. Go to \"My Appointments\"\n3. Select the appointment to cancel\n4. Click \"Cancel Appointment\""
+      },
+      {
+        "q": "What payment methods are accepted?",
+        "a": "We accept these payment methods:\n- Cash\n- Bank cards\n- Bank transfer\n- E-wallets (Momo, ZaloPay)\n- Health insurance"
+      },
+      {
+        "q": "What are your working hours?",
+        "a": "Our working hours are:\n- Monday - Friday: 7:30 AM - 5:00 PM\n- Saturday: 7:30 AM - 12:00 PM\n- Sunday: Closed"
+      },
+      {
+        "q": "How to register an account?",
+        "a": "To register a new account:\n1. Click \"Register\" in the menu\n2. Fill in personal information\n3. Verify email\n4. Complete registration"
+      },
+      {
+        "q": "How to view doctor information?",
+        "a": "To view detailed doctor information:\n1. Go to \"Our Doctors\"\n2. Select the doctor you're interested in\n3. View detailed information about their expertise and experience"
+      },
+      {
+        "q": "What is the medical examination process?",
+        "a": "The medical examination process includes:\n1. Book appointment in advance\n2. Arrive on time\n3. Complete reception procedures\n4. Wait for your turn\n5. Consultation with doctor\n6. Receive prescription/instructions\n7. Payment and medicine collection"
+      },
+      {
+        "q": "Do you accept health insurance?",
+        "a": "Yes, we accept health insurance. Please bring:\n- Valid health insurance card\n- ID card\n- Transfer letter (if any)"
+      },
+      {
+        "q": "Where is the clinic located?",
+        "a": "Clinic address: 123 Nguyen Van A, District 1, HCMC\nHow to get here:\n- Bus: routes 1, 2, 3\n- Taxi, Grab\n- Spacious parking available"
+      }
+    ],
+    "greeting": "Hello! I'm the Health+ virtual assistant. How can I help you today?",
+    "default_response": "I'm sorry, I don't understand your question. Could you please be more specific or ask about other topics like booking appointments, viewing doctor information, or our medical services?",
+    "farewell": "Thank you for chatting! Don't hesitate to contact us again if you need further assistance."
+  }
+}

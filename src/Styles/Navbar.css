@@ -1,63 +1,177 @@
+/* Repaired navbar stylesheet. This replaces a malformed, nested/CSS-in-CSS
+   version with a clean, standard stylesheet. Matches content in
+   Navbar.clean.css. */
 .navbar-section {
-    padding: 0 32px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    height: 80px;
+    padding: 0 28px;
+    /* switch to block so the inner grid fully controls horizontal layout */
+    display: block;
+    /* keep the same visual height for the header */
     background-color: white;
+    margin-top: 10px; /* add breathing room below browser tab */
 }
-.navbar-title a {
-    color: #1A8EFD;
+
+/* inner container centers content and limits line-length on wide screens */
+.navbar-inner {
+    width: 100%;
+    max-width: 1200px; /* tweak to taste */
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: auto 1fr auto; /* logo | centered nav | actions */
+    align-items: center;
+    gap: 16px;
+}
+
+/* Ensure the direct children align center vertically inside the grid cell */
+.navbar-inner > * { align-self: center; }
+
+/* explicit placement helpers */
+.navbar-title { justify-self: start; }
+.navbar-items { justify-self: center; }
+.navbar-actions { justify-self: end; }
+
+/* keep navbar contents on a single horizontal row and prevent wrapping */
+.navbar-section, .navbar-inner { flex-wrap: nowrap; }
+.navbar-title { flex: 0 0 auto; }
+.navbar-items {
+    flex: 1 1 auto; /* allow it to take available space and center items */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 28px; /* more spacing to match example */
+    flex-wrap: nowrap; /* prevent wrapping onto multiple lines */
+    white-space: nowrap; /* prevent text wrapping */
+    justify-self: center; /* center the nav in the grid */
+}
+.navbar-items > li { flex: 0 0 auto; }
+.navbar-items a, .navbar-items .navbar-links, .navbar-items button { white-space: nowrap; }
+.navbar-btn { flex: 0 0 auto; }
+
+/* if nav would overflow, hide overflow horizontally with ellipsis on items */
+.navbar-items .navbar-links { overflow: hidden; text-overflow: ellipsis; }
+
+/* right-side actions container: language, login and CTA */
+.navbar-actions{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    flex: 0 0 auto;
+    justify-self: end; /* stick actions to the right grid column */
+}
+.navbar-actions .navbar-links{ display:inline-flex; align-items:center; }
+
+navbar-title a {
+    color: var(--brand-500);
     letter-spacing: .6px;
     text-decoration: none;
+    display: inline-flex;
+    align-items: center;
 }
+
 .navbar-title {
     font-family: 'Poppins', sans-serif;
+    margin: 0; /* remove default spacing */
+    line-height: 1; /* keep title tight so baseline lines up with nav links */
+    display: inline-flex;
+    align-items: center;
 }
+
 .navbar-sign {
     color: #54de54;
     font-family: Cambria, sans-serif;
-    font-size: 40px;
+    font-size: 36px;
     font-weight: bold;
+    margin-left: 6px;
+    line-height: 1;
+    vertical-align: baseline;
 }
+
 .navbar-items {
     list-style-type: none;
     display: flex;
     justify-content: center;
+    /* keep nav links on the same baseline */
     align-items: center;
-    gap: 32px;
+    gap: 28px; /* tightened overall spacing between nav items */
     font-family: 'Rubik', sans-serif;
 }
+
 .navbar-items > li {
     list-style-type: none;
+    /* each list item is a flex container so its contents align vertically/baseline */
+    display: flex;
+    align-items: baseline;
 }
+
+.navbar-items a,
+.navbar-items .navbar-links,
+.navbar-items button {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+}
+
 .navbar-links {
     text-decoration: none;
     color: black;
     font-size: 18px;
     letter-spacing: .8px;
 }
+
 .navbar-links:hover {
     color: #0cc2ea;
 }
+
+.lang-toggle{
+    padding: 6px 10px;
+    border-radius: 18px;
+    background: transparent;
+    border: 1px solid rgba(3,102,214,0.12);
+    color: var(--brand-500);
+    font-weight: 600;
+    cursor: pointer;
+    height: 36px;
+    line-height: 1;
+    padding: 6px 12px;
+}
+
+.lang-toggle:hover{
+    background: rgba(3,102,214,0.06);
+}
+
+.lang-toggle .lang-label{
+    font-size: 13px;
+    letter-spacing: .6px;
+}
+
+.navbar-user {
+    font-size: 18px;
+    color: var(--brand-500);
+}
+
 .navbar-btn {
-    padding: 14px 20px;
+    padding: 10px 22px;
     color: white;
     border: 1px solid transparent;
-    border-radius: 28px;
+    border-radius: 26px;
     outline: transparent;
-    background-color: #1A8EFD;
-    font-size: 18px;
+    background: linear-gradient(90deg,var(--brand-500),var(--brand-600));
+    font-size: 16px;
     font-family: 'Rubik', sans-serif;
-    letter-spacing: .8px;
+    letter-spacing: .6px;
     cursor: pointer;
-    transition: all .4s ease;
+    transition: all .18s ease;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
+
 .navbar-btn:hover {
-    color: #1A8EFD;
+    color: var(--brand-500);
     background-color: white;
-    border: 1px solid #1A8EFD;
+    border: 1px solid var(--brand-500);
 }
+
 /* Hamburger Icon */
 .mobile-nav {
     display: none;
@@ -70,6 +184,7 @@
 .hamb-icon:hover {
     color: #0cc2ea;
 }
+
 /* Mobile Navbar */
 .mobile-navbar {
     display: flex;
@@ -123,4 +238,46 @@
     .mobile-nav {
         display: block;
     }
+}
+/* hide language toggle on small screens */
+@media screen and (max-width: 900px) {
+    .lang-toggle{ display:none; }
+    .navbar-actions{ display:none; }
+}
+
+/* Tighten spacing at medium widths so header fits on one row
+   - chosen breakpoint: 1100px (adjustable on request)
+   This reduces gaps, CTA padding and logo size so elements don't wrap. */
+@media screen and (max-width: 1100px) {
+    .navbar-section { padding: 0 16px; }
+    .navbar-inner {
+        gap: 8px; /* smaller column gap */
+        max-width: 1100px; /* allow a bit more breathing room */
+        align-items: center;
+    }
+    .navbar-items {
+        gap: 12px; /* tighten space between nav items */
+    }
+    .navbar-items > li { padding: 0 4px; }
+    .navbar-actions {
+        gap: 8px; /* reduce spacing on right-side actions */
+    }
+    .lang-toggle{
+        padding: 4px 8px;
+        height: 32px;
+        border-radius: 16px;
+        font-size: 13px;
+    }
+    .navbar-btn{
+        padding: 8px 14px;
+        height: 36px;
+        font-size: 14px;
+        border-radius: 22px;
+    }
+    .navbar-title{ font-size: 18px; }
+    /* if logo is an image, cap its height to avoid pushing the row taller */
+    .navbar-title img{ max-height:40px; width:auto; }
+    .navbar-links{ font-size:16px; }
+    /* prefer no wrapping in the nav row */
+    .navbar-inner, .navbar-items, .navbar-actions { white-space: nowrap; }
 }

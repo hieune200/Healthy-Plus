@@ -1,0 +1,17 @@
+benh nhan 477123103673
+bac si 
+Dr. Kathryn Murphy (Bác sĩ phẫu thuật):
+
+Số thẻ: DOC1000393
+Chuyên khoa: Phẫu thuật tổng quát
+Ngôn ngữ: Tiếng Việt, English
+Dr. Jacob Jones (Bác sĩ huyết học):
+
+Số thẻ: DOC1000567
+Chuyên khoa: Huyết học
+Ngôn ngữ: English, Tiếng Việt
+Dr. Jenny Wilson (Bác sĩ nội tiết):
+
+Số thẻ: DOC1000789
+Chuyên khoa: Nội tiết
+Ngôn ngữ: Tiếng Việt, English

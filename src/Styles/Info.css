@@ -2,36 +2,128 @@
     padding: 0 32px;
     text-align: center;
     background-color: white;
+    /* use a consistent body font for this section */
+    font-family: 'Rubik', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    color: #2f3740;
 }
 .info-title-content {
-    margin: 64px 0 128px 0;
+    /* tightened vertical rhythm for a clearer title -> description flow */
+    margin: 48px 0 32px 0;
 }
+
+.breadcrumbs{ display:flex; gap:10px; align-items:center; justify-content:center; color:#6b7280; margin-bottom:12px }
+.breadcrumbs a{ color: #6b7280; text-decoration:none }
+.breadcrumbs span{ color:#9ca3af }
+
+.related-doctors{ padding: 12px 24px 40px 24px }
+.related-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap:18px }
+@media screen and (max-width:1000px){ .related-grid{ grid-template-columns: repeat(2,1fr) } }
+@media screen and (max-width:700px){ .related-grid{ grid-template-columns: 1fr } }
+
+/* ServiceDetail gallery and FAQ */
+.service-gallery{ display:grid; grid-template-columns: repeat(3,1fr); gap:12px; margin-top:18px }
+.service-gallery img{ width:100%; height:160px; object-fit:cover; border-radius:10px; display:block }
+@media screen and (max-width:900px){ .service-gallery{ grid-template-columns: repeat(2,1fr) } }
+@media screen and (max-width:600px){ .service-gallery{ grid-template-columns: 1fr } .service-gallery img{ height:160px } }
+
+.service-meta{ display:flex; gap:18px; justify-content:center; margin-top:18px; color:#374151 }
+.service-meta .meta-item{ background:#f8fafc; padding:10px 14px; border-radius:8px; font-weight:600 }
+
+.faq-list{ margin-top:20px; max-width:920px; margin-left:auto; margin-right:auto }
+.faq-item{ border-bottom:1px solid #eef2f7; padding:12px 0 }
+.faq-question{ font-weight:700; color:#0f1724; cursor:pointer }
+.faq-answer{ margin-top:8px; color:#4b5563; line-height:1.7rem }
+.contact-panel{
+    display:flex;
+    gap:28px;
+    align-items:flex-start;
+    justify-content:space-between;
+    margin: 32px 0 16px 0;
+}
+.contact-desc{
+    flex:1 1 60%;
+    text-align:left;
+    color: rgb(77,75,75);
+    font-size:16px;
+    line-height:1.8rem;
+    font-weight: 400;
+}
+.contact-card{
+    width:320px;
+    background: #fff;
+    border-radius:12px;
+    padding:20px 20px 18px 20px;
+    box-shadow: 0 10px 30px rgba(20,40,75,0.06);
+    border: 1px solid #e8eef6;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+}
+.contact-list{ list-style:none; padding:0; margin:0 0 12px 0 }
+.contact-item{ display:flex; gap:14px; align-items:center; padding:8px 0 }
+.contact-icon{ width:44px; height:44px; display:flex; align-items:center; justify-content:center; background: linear-gradient(180deg, rgba(0,166,174,0.06), rgba(0,122,129,0.04)); color:var(--brand-600); border-radius:10px; flex-shrink:0 }
+.contact-item div{ font-size:14px; color:#163245; line-height:1.25rem }
+.contact-item strong{ display:block; font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; font-size:16px; font-weight:600; color:#0f1724; margin-bottom:4px }
+.contact-item a{ color:var(--brand-600); text-decoration:none; font-weight:600 }
+.contact-item a:hover, .contact-item a:focus { text-decoration:underline; }
+.muted{ color:#6b7280; font-size:12px }
+.contact-cta{ margin-top:12px; display:flex; justify-content:flex-end }
+.cta-btn{ display:inline-block; padding:12px 26px; background:linear-gradient(90deg,var(--brand-500),var(--brand-600)); color:var(--surface); border-radius:28px; text-decoration:none; font-weight:700; box-shadow: 0 6px 18px rgba(0,122,129,0.18); font-size:15px }
+
+/* Service detail CTA row styling */
+.service-cta-row{ display:flex; gap:18px; justify-content:center; align-items:center; margin-top:20px }
+.service-cta-row .btn.btn-primary{ min-width:720px; max-width:920px; width:72%; padding:16px 28px; border-radius:18px; font-size:18px; justify-content:center }
+.service-cta-row .cta-btn.cta-white{ background: #f3f4f6; color:#0f1724; box-shadow:none; padding:12px 26px; border-radius:28px; }
+
+/* Remove decorative chevron on primary CTA in this context */
+.service-cta-row .btn.btn-primary.btn-with-icon::after { display:none !important; }
+
+@media screen and (max-width:900px){
+    .service-cta-row .btn.btn-primary{ width:100%; min-width:0 }
+    .service-cta-row{ flex-direction:column; gap:12px }
+}
+
+/* Full-width CTA on small screens for better touch targets */
+@media screen and (max-width: 520px) {
+    .contact-cta{ justify-content:stretch }
+    .cta-btn{ display:block; width:100%; text-align:center }
+}
+
 .info-title {
-    font-family: 'Poppins', sans-serif;
-    font-size: 40px;
-    font-weight: bold;
+    font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    font-size: 48px;
+    line-height: 1.04;
+    font-weight: 700;
+    color: #0f1724;
+    letter-spacing: -0.5px;
 }
 .info-title > span {
     position: relative;
+    display: inline-block;
+    padding-bottom: 8px;
 }
+/* popover removed */
 .info-title span::before {
+    /* centered decorative underline */
     content: '';
     position: absolute;
-    width: 75%;
-    height: 4px;
+    width: 220px;
+    height: 6px;
     background-color: #9D2553;
     border-radius: 8px;
-    left: 0;
-    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -18px;
+    box-shadow: 0 6px 14px rgba(157,37,83,0.12);
 }
 .info-description {
-    margin: 64px;
+    margin: 24px auto 0 auto;
     text-align: center;
-    color: rgb(77, 75, 75);
-    font-family: 'Rubik', sans-serif;
-    font-size: 18px;
-    letter-spacing: .8px;
-    line-height: 1.8rem;
+    color: #4b5563; /* slightly warmer dark-gray */
+    font-size: 20px;
+    letter-spacing: .2px;
+    line-height: 1.95; /* roomy for long lines */
+    max-width: 980px; /* comfortable measure */
+    padding: 0 12px;
 }
 /* Cards */
 .info-cards-content {
@@ -46,22 +138,24 @@
     border-radius: 12px;
     background-color: white;
     position: relative;
+     /* add inner padding so content doesn't collide with the bottom-right CTA
+         reduce bottom padding slightly so CTA sits closer to the card content */
+     padding: 36px 28px 48px 28px;
 }
 .info-card-title {
     margin: 32px 0 40px 0;
-    color: black;
-    font-family: 'Poppins', sans-serif;
+    color: #0f1724;
+    font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
     font-size: 28px;
-    font-weight: bold;
-    letter-spacing: .8px;
+    font-weight: 700;
+    letter-spacing: .4px;
 }
 .info-card-description {
     margin: 24px;
     color: rgb(77, 75, 75);
-    font-family: 'Rubik', sans-serif;
-    font-size: 18px;
-    letter-spacing: .8px;
-    line-height: 1.5rem;
+    font-size: 16px;
+    letter-spacing: .2px;
+    line-height: 1.6rem;
 }
 .info-card-icon {
     position: absolute;
@@ -70,6 +164,59 @@
     padding: 10px;
     background-color: #DCE6FF;
     border-radius: 30px;
+}
+.info-card-cta{
+    position: absolute;
+    right: 8px; /* closer to the content */
+    bottom: 8px; /* closer to the content */
+    display: inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:36px;
+    height:36px;
+    padding:0; /* icon-only */
+    background: linear-gradient(90deg,var(--brand-500),var(--brand-600));
+    color: #fff;
+    border-radius:50%;
+    font-size:14px;
+    font-weight:600;
+    text-decoration:none;
+    box-shadow: 0 6px 12px rgba(44,150,255,0.08);
+    transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease, visibility .12s ease;
+    /* hidden by default; will appear on hover or keyboard focus */
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+    visibility: hidden;
+}
+.info-cards:hover .info-card-cta,
+.info-cards:focus-within .info-card-cta{
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+    visibility: visible;
+}
+.info-card-cta:focus{
+    outline: 3px solid rgba(12,110,255,0.14);
+    outline-offset: 2px;
+}
+
+.info-cta-icon{ font-size:16px; }
+
+/* On small screens (mobile), make the CTA icon always visible and slightly larger for touch */
+@media screen and (max-width: 700px) {
+    .info-card-cta{
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+        transform: none !important;
+        width: 44px;
+        height: 44px;
+        right: 16px;
+        bottom: 16px;
+        box-shadow: 0 8px 18px rgba(44,150,255,0.10);
+    }
+    .info-cta-icon{ font-size:18px; }
 }
 .info-fa-icon {
     color: #2C96FF;
@@ -84,6 +231,11 @@
         grid-template-columns: repeat(2, 1fr);
     }
 }
+@media screen and (max-width: 900px) {
+    .contact-panel{ flex-direction:column; gap:18px }
+    .contact-card{ width:100% }
+    .contact-desc{ order:0 }
+}
 @media screen and (max-width: 700px) {
     .info-description {
         margin: 64px 8px;
@@ -92,3 +244,49 @@
         grid-template-columns: repeat(1, 1fr);
     }
 }
+
+/* Service steps styling */
+.service-steps{ max-width:980px; margin-left:auto; margin-right:auto; text-align:left }
+.steps-list{ list-style:none; padding:0; margin:0; counter-reset:step }
+.step-item{ display:block; padding:18px; border-radius:10px; background:#fff; border:1px solid #eef2f7; margin-bottom:12px; box-shadow:0 6px 20px rgba(15,23,36,0.02) }
+.step-header{ display:flex; gap:14px; align-items:flex-start }
+.step-badge{ width:44px; height:44px; border-radius:10px; background:linear-gradient(180deg,#e6f3ff,#d7ecff); color:#0d4ea8; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:16px; flex-shrink:0 }
+.step-title-wrap{ flex:1 }
+.step-title{ font-weight:700; color:#0f1724; font-size:16px }
+.step-meta{ color:#6b7280; font-size:13px; margin-top:4px }
+.step-details{ margin-top:12px; color:#374151; line-height:1.7rem }
+
+@media screen and (max-width:700px){
+  .step-header{ align-items:flex-start }
+  .step-badge{ width:48px; height:48px; border-radius:12px }
+}
+
+/* Preparation (Chuẩn bị) */
+.service-preparation{ max-width:980px; margin-left:auto; margin-right:auto; text-align:left }
+.prep-list{ list-style:none; padding:0; margin:0; display:grid; gap:12px }
+.prep-item{ padding:14px; border-radius:10px; background:#fff; border:1px solid #eef2f7 }
+.prep-title{ display:block; color:#0f1724; font-weight:700; margin-bottom:6px }
+.prep-details{ color:#374151; line-height:1.6rem }
+
+@media screen and (max-width:700px){
+    .prep-item{ padding:12px }
+}
+
+/* Verbose toggle */
+.verbose-toggle{ display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border-radius:18px; background:#f3f4f6; border:1px solid #e6edf3; color:#0f1724; font-weight:700; cursor:pointer }
+.verbose-toggle:hover{ background:#eef2f6 }
+.verbose-toggle.active{ background: linear-gradient(90deg,var(--brand-500),var(--brand-600)); color:white }
+
+/* long details */
+.step-long{ margin-top:10px; color:#263238; background:linear-gradient(180deg, #fbfdff, #f7fbff); padding:12px; border-radius:8px; border:1px solid #e6f0fb; line-height:1.7rem }
+
+/* preparation icon for required items */
+.prep-icon{ display:inline-block; width:18px; height:18px; margin-right:8px; vertical-align:middle }
+.prep-icon.required{ background: #fee2e2; color:#b91c1c; border-radius:4px; display:inline-flex; align-items:center; justify-content:center; font-size:12px }
+.prep-item .prep-title{ display:flex; align-items:center; gap:8px }
+
+/* per-step expand/collapse button */
+.step-toggle{ display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:8px; border:1px solid #e6edf3; background:transparent; color:#0f1724; cursor:pointer }
+.step-toggle svg{ transform:rotate(0deg); transition: transform .18s ease }
+.step-toggle.open svg{ transform:rotate(180deg) }
+.step-toggle:focus{ outline:3px solid rgba(12,110,255,0.12); }

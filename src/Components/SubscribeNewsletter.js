@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { useTranslation } from 'react-i18next';
 
 function SubscribeNewsletter() {
+  const { t } = useTranslation();
   const [inputEmail, setInputEmail] = useState("");
   const [isButtonDisabled, setIsButtonDisabled] = useState(false);
   const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
@@ -14,7 +16,7 @@ function SubscribeNewsletter() {
   const handleBookAppointmentClick = () => {
     if (!isButtonDisabled) {
       emailRegex.test(inputEmail)
-        ? toast.success("Subscribed to Newsletter !", {
+        ? toast.success(t('subscribe_success'), {
             position: toast.POSITION.TOP_CENTER,
             onOpen: () => {
               setIsButtonDisabled(true);
@@ -22,7 +24,7 @@ function SubscribeNewsletter() {
             },
             onClose: () => setIsButtonDisabled(false),
           })
-        : toast.error("Invalid Email Address !", {
+        : toast.error(t('subscribe_invalid_email'), {
             position: toast.POSITION.TOP_CENTER,
             onOpen: () => setIsButtonDisabled(true),
             onClose: () => setIsButtonDisabled(false),
@@ -32,12 +34,12 @@ function SubscribeNewsletter() {
 
   return (
     <div className="ft-info-p2">
-      <p className="ft-input-title">Stay Update to our Newsletter</p>
+  <p className="ft-input-title">{t('subscribe_title')}</p>
       <input
         type="text"
         inputMode="email"
         className="ft-input"
-        placeholder="Enter your email address"
+  placeholder={t('subscribe_placeholder')}
         name="email"
         value={inputEmail}
         onChange={handleEmailInput}
@@ -49,7 +51,7 @@ function SubscribeNewsletter() {
         disabled={isButtonDisabled}
         onClick={handleBookAppointmentClick}
       >
-        Subscribe
+  {t('subscribe_button')}
       </button>
 
       <ToastContainer autoClose={4000} limit={1} closeButton={false} />

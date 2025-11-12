@@ -1,0 +1,51 @@
+/* Contact page styles */
+
+.contact-page{ padding:0; background:#fbfdff }
+.contact-hero{ background: linear-gradient(180deg,#f1fbfd,#ffffff); padding:48px 16px; border-radius:0 0 14px 14px; margin-bottom:28px }
+.contact-hero-inner{ max-width:1100px; margin:0 auto; text-align:center }
+.contact-hero h1{ margin:0 0 8px; color:#024f66; font-size:34px }
+.contact-hero h1{ margin:0 0 8px; color:#024f66; font-size:34px; font-weight:800; font-family: 'Poppins', sans-serif }
+.contact-hero .lead{ color:#516d74; max-width:800px; margin:0 auto }
+
+.contact-grid{ display:grid; grid-template-columns: 1fr 520px; gap:32px; max-width:1100px; margin:28px auto; align-items:start }
+.contact-left{ background:transparent; padding:0 }
+.contact-info-card{ background:white; padding:22px; border-radius:12px; box-shadow:0 14px 40px rgba(3,55,85,0.06) }
+.contact-info-card .muted{ color:#516d74; margin:8px 0 }
+.contact-info-card h3{ color:#024f66; font-family: 'Poppins', sans-serif; font-weight:800; font-size:20px; margin-bottom:8px }
+.contact-right{ background:white; padding:26px; border-radius:12px; box-shadow:0 14px 40px rgba(3,55,85,0.06) }
+
+
+.contact-list{ list-style:none; padding:0; margin:8px 0 }
+.contact-list li{ margin:8px 0; color:#516d74 }
+
+.contact-hours h4{ margin:12px 0 6px }
+
+.contact-details{ margin-top:14px }
+.contact-detail-row{ display:flex; gap:12px; align-items:center; padding:10px 12px; border-radius:8px; background: linear-gradient(180deg,#fbfeff,#ffffff); margin-bottom:8px }
+.contact-detail-label{ flex:0 0 170px; font-weight:700; color:#23464b }
+.contact-detail-value{ flex:1 }
+.contact-detail-value a{ color:#046fa6; font-weight:700; text-decoration:underline }
+
+
+.contact-form .row{ margin-bottom:14px }
+.contact-form label{ display:block; font-size:13px; color:#335557; margin-bottom:6px }
+.contact-form input, .contact-form textarea{ width:100%; padding:12px 14px; border:1px solid #e9f2f4; border-radius:10px; font-size:15px; color:#02333a; background:#fbffff }
+.contact-form textarea{ resize:vertical }
+.contact-form .actions{ text-align:right }
+.contact-status{ padding:12px 14px; border-radius:10px; margin-bottom:12px }
+.contact-status.success{ background: rgba(6,183,216,0.12); color:#05677f }
+.contact-status.error{ background: rgba(255,100,100,0.08); color:#8a2222 }
+
+.btn { padding:10px 16px; border-radius:8px; font-weight:600 }
+.btn-primary{ background:#0489c4; color:white; border:none }
+
+@media (max-width:1000px){
+  .contact-grid{ grid-template-columns: 1fr }
+  .contact-right{ order: -1 }
+}
+
+@media (max-width:600px){
+  .contact-hero{ padding:28px 12px }
+  .contact-hero h1{ font-size:26px }
+  .contact-grid{ padding:0 12px }
+}

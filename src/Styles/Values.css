@@ -1,0 +1,236 @@
+/* Minimal styles for the CARE block
+   Purpose: keep only the large CARE letters visible and centered.
+   All previous decorative rules removed. */
+.values-section{ padding:24px 8px; text-align:center }
+.values-grid{ display:grid; grid-template-columns: repeat(4,1fr); gap:24px; justify-items:center; align-items:center; margin-top:36px }
+.value-card{ background:transparent !important; box-shadow:none !important; border:none !important; padding:0 !important }
+
+/* hide auxiliary elements */
+.value-icon, .icon-edit, .value-name, .value-desc, .spark { display:none !important }
+
+/* Large readable letters */
+.values-letter{
+  font-family: 'Poppins', sans-serif;
+  font-size:160px;
+  font-weight:800;
+  line-height:1;
+  color:#0489c4; /* primary teal */
+  display:inline-block;
+  margin:0;
+}
+
+@media screen and (max-width:1000px){
+  .values-grid{ grid-template-columns: repeat(2,1fr); gap:20px }
+  .values-letter{ font-size:120px }
+}
+
+@media screen and (max-width:600px){
+  .values-grid{ grid-template-columns: 1fr; gap:16px }
+  .values-letter{ font-size:88px }
+  .values-section{ padding:18px 8px }
+}
+.values-section{ padding: 48px 8px 12px 8px; text-align:center }
+.values-title{ font-family: 'Poppins', sans-serif; font-size:40px; color:#0b97b7; margin-bottom:8px }
+.values-sub{ color:#6f7074; margin:0 auto 32px auto; max-width:920px }
+.values-grid{ display:grid; grid-template-columns: repeat(4,1fr); gap:40px; align-items:flex-start; margin-top:72px }
+.value-card{ text-align:center; background: transparent !important; box-shadow: none !important; border: none !important; padding: 0 !important; border-radius: 0 !important }
+.value-hero{ height:180px; display:flex; align-items:center; justify-content:center; position:relative }
+.values-letter{ font-size:180px; /* soft teal gradient */ background: linear-gradient(180deg,#0b97b7 0%, #0489c4 100%); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight:800; line-height:1; display:inline-block; text-shadow: 0 18px 28px rgba(11,30,70,0.10); animation:fadeInUp .6s ease both; position:relative; z-index:4 }
+.value-name{ margin-top:18px; color:#0b97b7; font-family: 'Poppins', sans-serif; font-size:20px }
+.value-desc{ margin-top:8px; color:#6f7074; max-width:260px; margin-left:auto; margin-right:auto }
+
+/* icon decoration: smaller, with white circular backdrop for a cleaner look */
+.value-icon{ position:absolute; width:160px; height:auto; pointer-events:none; opacity:0.98; z-index:2; left:50%; top:58%; transform: translate(-50%,-60%); border-radius:18px; background:#fff; padding:14px; box-shadow: 0 18px 30px rgba(11,30,70,0.06); border: 1px solid rgba(11,30,70,0.04); }
+.value-icon img, .value-icon{ width:100%; height:auto; display:block }
+/* center each icon behind its letter */
+.icon-c, .icon-a, .icon-r, .icon-e{ left:50% !important; top:58% !important; transform: translate(-50%,-60%) !important }
+
+/* edit control for replacing icon */
+.icon-edit{ position:absolute; right:8%; top:8%; z-index:6; background:#ffffff; border-radius:50%; width:34px; height:34px; padding:6px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(11,30,70,0.06); cursor:pointer; box-shadow: 0 6px 14px rgba(11,30,70,0.06) }
+.icon-edit input{ display:none }
+.icon-edit svg{ color:#0b97b7; width:14px; height:14px }
+
+/* float animation removed intentionally */
+
+@keyframes fadeInUp{
+  from{ opacity:0; transform: translateY(8px) }
+  to{ opacity:1; transform: translateY(0) }
+}
+
+@keyframes fadeIn{
+  from{ opacity:0; transform: translateY(6px) }
+  to{ opacity:1; transform: translateY(0) }
+}
+
+@media screen and (max-width:1000px){
+  .values-grid{ grid-template-columns: repeat(2,1fr); gap:24px; margin-top:48px }
+  .values-letter{ font-size:120px }
+  .value-hero{ height:140px }
+  .value-icon{ width:160px; left:50% !important; top:52% !important; transform: translate(-50%,-56%) }
+  .value-desc{ max-width:300px }
+}
+
+@media screen and (max-width:600px){
+  .values-grid{ grid-template-columns: 1fr; gap:16px; margin-top:32px }
+  .values-letter{ font-size:88px }
+  .value-hero{ height:110px }
+  .values-title{ font-size:28px }
+  .value-icon{ width:120px; left:50% !important; top:50% !important; transform: translate(-50%,-54%) }
+  .value-desc{ max-width:92% }
+}
+
+/* Hover / interactive effects for each letter */
+.value-hero{ overflow:visible }
+/* letter transition - removed enlarge; icon transition */
+.values-letter{ transition: filter .36s, text-shadow .36s }
+.value-icon{ transition: opacity .28s, transform .36s }
+
+.value-hero::before{
+  content: '';
+  position: absolute;
+  left: 50%; top: 56%;
+  width: 180px; height: 180px;
+  transform: translate(-50%,-50%) scale(.85);
+  border-radius: 50%;
+  background: radial-gradient(circle at center, rgba(11,151,183,0.06), rgba(11,151,183,0.03) 40%, transparent 70%);
+  opacity: 0; pointer-events: none; transition: opacity .28s, transform .28s;
+}
+.value-hero::after{
+  content: '';
+  position: absolute;
+  left: 50%; top: 56%;
+  width: 120px; height: 120px;
+  transform: translate(-50%,-50%) scale(.9);
+  border-radius: 50%;
+  border: 1px solid rgba(11,151,183,0.05);
+  opacity: 0; pointer-events:none; transition: opacity .28s, transform .36s;
+}
+.value-hero:hover::before{ opacity:1; transform: translate(-50%,-50%) scale(1) }
+.value-hero:hover::after{ opacity:1; transform: translate(-50%,-50%) scale(1.06) }
+.value-hero:hover .values-letter{ text-shadow: 0 24px 36px rgba(11,30,70,0.10); }
+.value-hero:hover .value-icon{ transform: translate(-50%,-68%); opacity:1 }
+
+/* decorative sparks that appear on hover */
+.spark{ position:absolute; width:10px; height:10px; border-radius:50%; opacity:0; transform: translateY(6px) scale(.8); transition: all .36s cubic-bezier(.2,.9,.2,1); pointer-events:none }
+.value-hero .s1{ left:18%; top:26%; background: rgba(249,169,178,0.95); box-shadow: 0 6px 18px rgba(249,169,178,0.12) }
+.value-hero .s2{ left:78%; top:26%; background: rgba(173,239,232,0.95); box-shadow: 0 6px 18px rgba(173,239,232,0.12) }
+.value-hero .s3{ left:50%; top:72%; background: rgba(255,223,185,0.95); box-shadow: 0 6px 18px rgba(255,223,185,0.12) }
+.value-hero:hover .spark{ opacity:1; transform: translateY(-6px) scale(1) }
+.value-hero:hover .s1{ transform: translate(-6px,-8px) scale(1.15) }
+.value-hero:hover .s2{ transform: translate(8px,-10px) scale(1.15) }
+.value-hero:hover .s3{ transform: translate(-2px,-12px) scale(1.15) }
+
+/* small pulse ring on hover */
+@keyframes ringPulse{ 0%{ transform: translate(-50%,-50%) scale(.9); opacity:.6 } 100%{ transform: translate(-50%,-50%) scale(1.2); opacity:0 } }
+.value-hero:hover::after{ animation: ringPulse .9s ease forwards }
+
+
+/* === CARE-only layout overrides ===
+   Hide icon images, edit badges, sparks, and textual metadata so only
+   the large CARE letters remain visible. Keep responsive sizing. */
+.value-icon,
+.icon-edit,
+.value-name,
+.value-desc,
+.spark {
+  display: none !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Allow hover interactions on hero while still hiding controls */
+.value-hero { pointer-events: auto; padding: 36px 0; height: auto }
+
+/* Keep only the large letters, center them and make them responsive */
+.values-grid { gap: 12px; grid-template-columns: repeat(4, 1fr); align-items: center }
+.values-letter{
+  font-size:160px; /* base size, adjusted by media queries below */
+  line-height:1; display:inline-block; -webkit-background-clip: text; background-clip: text; color:transparent; font-weight:800; z-index:2; position:relative; pointer-events:none;
+  /* animated horizontal gradient */
+  background: linear-gradient(90deg,#0b97b7 0%, #0489c4 40%, #06b7d8 70%, #0bb3d0 100%);
+  background-size: 240% 100%;
+  animation: gradientShift 6s linear infinite;
+  transition: transform .36s cubic-bezier(.2,.9,.2,1), text-shadow .36s ease, opacity .36s;
+  will-change: transform;
+  -webkit-text-fill-color: transparent; /* ensure text shows as clipped background on WebKit/Blink */
+}
+
+/* Background glow blobs behind the letters (subtle, non-obscuring) */
+.value-hero::before,
+.value-hero::after{
+  content: '';
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 280px; height: 200px;
+  transform: translate(-50%,-50%);
+  border-radius: 50%;
+  z-index: 1; /* behind the letters (letters are z-index:2) */
+  pointer-events: none;
+  filter: blur(26px);
+  opacity: 0.56;
+}
+.value-hero::before{
+  background: radial-gradient(circle at 30% 35%, rgba(11,151,183,0.18), rgba(11,151,183,0.10) 35%, rgba(11,151,183,0.02) 60%, transparent 80%);
+  animation: blobMoveA 8s ease-in-out infinite;
+}
+.value-hero::after{
+  width: 260px; height: 180px; top: 54%;
+  background: radial-gradient(circle at 70% 65%, rgba(6,183,216,0.14), rgba(6,183,216,0.08) 30%, rgba(6,183,216,0.02) 60%, transparent 80%);
+  animation: blobMoveB 10s ease-in-out infinite;
+}
+
+@keyframes blobMoveA{
+  0%{ transform: translate(-46%,-52%) scale(1) }
+  50%{ transform: translate(-52%,-48%) scale(1.05) }
+  100%{ transform: translate(-46%,-52%) scale(1) }
+}
+@keyframes blobMoveB{
+  0%{ transform: translate(-54%,-56%) scale(1) }
+  50%{ transform: translate(-48%,-52%) scale(1.06) }
+  100%{ transform: translate(-54%,-56%) scale(1) }
+}
+
+/* Ensure letters stay above the background blobs */
+.values-letter{ z-index: 2; position: relative }
+
+/* subtle shine overlay that moves on hover */
+.values-letter::after{
+  content: '';
+  position: absolute;
+  left: -10%; top: 0;
+  width: 120%; height: 100%;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(255,255,255,0.18), rgba(255,255,255,0.02) 40%, rgba(255,255,255,0) 60%);
+  transform: translateX(-110%);
+  transition: transform .9s ease, opacity .6s ease;
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+
+@media screen and (max-width:1000px){
+  .values-letter{ font-size:120px }
+}
+
+@media screen and (max-width:600px){
+  .values-grid{ grid-template-columns: 1fr; }
+  .values-letter{ font-size:88px }
+  .value-hero{ padding: 18px 0 }
+}
+
+/* hover lift + shine for the letters */
+.value-hero:hover .values-letter{ transform: translateY(-8px) scale(1.03); text-shadow: 0 28px 48px rgba(4,73,120,0.14); }
+.value-hero:hover .values-letter::after{ transform: translateX(110%); opacity:1 }
+
+/* animated gradient keyframes */
+@keyframes gradientShift{
+  0%{ background-position: 0% 50% }
+  50%{ background-position: 100% 50% }
+  100%{ background-position: 0% 50% }
+}
+
+/* staggered entry for each card using --delay set in JS */
+.value-card{ opacity:0; transform: translateY(8px); animation: fadeInUp .64s cubic-bezier(.2,.85,.32,1) both; animation-delay: var(--delay, 0ms); }
+
+

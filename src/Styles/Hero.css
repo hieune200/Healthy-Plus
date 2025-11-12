@@ -35,24 +35,43 @@
     letter-spacing: .7px;
     line-height: 1.6rem;
 }
+.hero-ctas{ display:flex; gap:12px; align-items:center }
+
 .text-appointment-btn {
-    padding: 14px 20px;
-    color: white;
-    border: 1px solid transparent;
-    border-radius: 28px;
+    padding: 12px 28px;
+    color: var(--surface);
+    border: 0;
+    border-radius: 999px;
     outline: transparent;
-    background-color: #1A8EFD;
+    background: linear-gradient(90deg, var(--brand-500), var(--brand-600));
     font-size: 18px;
     font-family: 'Rubik', sans-serif;
-    letter-spacing: .8px;
+    letter-spacing: .6px;
     cursor: pointer;
-    transition: all .4s ease;
+    transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 8px 20px rgba(11,110,224,0.12);
 }
 .text-appointment-btn:hover {
-    color: #1A8EFD;
-    background-color: transparent;
-    border: 1px solid #1A8EFD;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px rgba(11,110,224,0.16);
 }
+.text-contact-btn{
+    padding: 12px 24px;
+    color: var(--brand-600);
+    border: 1px solid rgba(4,137,196,0.12);
+    border-radius: 999px;
+    background: transparent;
+    font-size: 16px;
+    display:inline-flex; align-items:center; gap:8px; cursor:pointer;
+    transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+}
+.text-contact-btn:hover{ transform: translateY(-2px); box-shadow: 0 10px 26px rgba(3,55,85,0.06); background: rgba(4,137,196,0.04) }
+/* icon sizing inside appointment btn */
+.text-appointment-btn svg { width:18px; height:18px; display:block }
+.text-contact-btn svg { width:16px; height:16px; display:block }
 .text-stats {
     margin-top: 40px;
     display: flex;
@@ -71,7 +90,7 @@
 }
 .text-stats-container p:first-child {
     margin-bottom: 8px;
-    color: #1A8EFD;
+    color: var(--brand-500);
     font-family: 'Rubik', sans-serif;
     font-size: 32px;
     font-weight: bold;
@@ -97,14 +116,15 @@
     color: white;
     border: 3px solid white;
     border-radius: 50%;
-    background-color: #1A8EFD;
+    background: linear-gradient(90deg, var(--brand-500), var(--brand-600));
     position: fixed;
     bottom: 50px;
     right: 50px;
     font-size: 24px;
     z-index: 20;
     cursor: pointer;
-}  
+    box-shadow: 0 10px 30px rgba(11,110,224,0.12);
+}
 .show-scroll {
   display: flex;
 }
@@ -120,13 +140,15 @@
     .text-title, .text-descritpion {
         width: 100%;
     }
+    .text-title { font-size: 32px; }
 }
 @media screen and (max-width: 600px) {
     .text-headline {
         font-size: 20px;
     }
     .text-title {
-        font-size: 28px;
+        font-size: 22px;
+        line-height: 1.05;
     }
     .text-descritpion {
         font-size: 16px;

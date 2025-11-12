@@ -1,0 +1,192 @@
+[
+  {
+    "sender": "user",
+    "text": "Ki?m tra",
+    "ts": 1761811804855
+  },
+  {
+    "sender": "bot",
+    "text": "Lỗi server: Lỗi cấu hình API của dịch vụ chat. Vui lòng kiểm tra biến môi trường API key.",
+    "ts": 1761811805135
+  },
+  {
+    "sender": "user",
+    "text": "Ki?m tra Gemini",
+    "ts": 1761812025570
+  },
+  {
+    "sender": "bot",
+    "text": "Lỗi server: Lỗi cấu hình API của dịch vụ chat. Vui lòng kiểm tra biến môi trường API key.",
+    "ts": 1761812025723
+  },
+  {
+    "sender": "user",
+    "text": "Ki?m tra Gemini",
+    "ts": 1761812114107
+  },
+  {
+    "sender": "bot",
+    "text": "Lỗi server: Lỗi cấu hình API của dịch vụ chat. Vui lòng kiểm tra biến môi trường API key.",
+    "ts": 1761812114225
+  },
+  {
+    "sender": "user",
+    "text": "Xin ch�o",
+    "ts": 1761813510068
+  },
+  {
+    "sender": "bot",
+    "text": "Lỗi server: Lỗi cấu hình API của dịch vụ chat. Vui lòng kiểm tra biến môi trường API key.",
+    "ts": 1761813510215
+  },
+  {
+    "sender": "user",
+    "text": "Ki?m tra sau khi c?p nh?t .env",
+    "ts": 1761813569486
+  },
+  {
+    "sender": "bot",
+    "text": "Lỗi server: Lỗi cấu hình API của dịch vụ chat. Vui lòng kiểm tra biến môi trường API key.",
+    "ts": 1761813569641
+  },
+  {
+    "sender": "user",
+    "text": "Ki?m tra sau khi c?p nh?t .env",
+    "ts": 1761813682261
+  },
+  {
+    "sender": "bot",
+    "text": "Lỗi server: Lỗi cấu hình API của dịch vụ chat. Vui lòng kiểm tra biến môi trường API key.",
+    "ts": 1761813682403
+  },
+  {
+    "sender": "user",
+    "text": "Ki?m tra sau khi c?p nh?t .env",
+    "ts": 1761814087869
+  },
+  {
+    "sender": "bot",
+    "text": "Lỗi server: Lỗi cấu hình API của dịch vụ chat. Vui lòng kiểm tra biến môi trường API key.",
+    "ts": 1761814088025
+  },
+  {
+    "sender": "user",
+    "text": "Ki?m tra sau khi c?p nh?t .env",
+    "ts": 1761814204343
+  },
+  {
+    "sender": "bot",
+    "text": "Lỗi server: Lỗi cấu hình API của dịch vụ chat. Vui lòng kiểm tra biến môi trường API key.",
+    "ts": 1761814204527
+  },
+  {
+    "sender": "user",
+    "text": "Ki?m tra sau khi c?p nh?t .env",
+    "ts": 1761814400486
+  },
+  {
+    "sender": "bot",
+    "text": "Lỗi server: Lỗi cấu hình API của dịch vụ chat. Vui lòng kiểm tra biến môi trường API key.",
+    "ts": 1761814400632
+  },
+  {
+    "sender": "user",
+    "text": "Ki?m tra sau update .env",
+    "ts": 1761814909355
+  },
+  {
+    "sender": "bot",
+    "text": "Lỗi server: Lỗi cấu hình API của dịch vụ chat. Vui lòng kiểm tra biến môi trường API key.",
+    "ts": 1761814909523
+  },
+  {
+    "sender": "user",
+    "text": "Ki?m tra sau update .env",
+    "ts": 1761814927271
+  },
+  {
+    "sender": "bot",
+    "text": "Lỗi server: Lỗi cấu hình API của dịch vụ chat. Vui lòng kiểm tra biến môi trường API key.",
+    "ts": 1761814927427
+  },
+  {
+    "sender": "user",
+    "text": "Ki?m tra sau update .env",
+    "ts": 1761814986892
+  },
+  {
+    "sender": "bot",
+    "text": "Lỗi server: Lỗi cấu hình API của dịch vụ chat. Vui lòng kiểm tra biến môi trường API key.",
+    "ts": 1761814987064
+  },
+  {
+    "sender": "user",
+    "text": "Ki?m tra cu?i: d� run update-env.ps1",
+    "ts": 1761815135242
+  },
+  {
+    "sender": "bot",
+    "text": "Lỗi server: Lỗi cấu hình API của dịch vụ chat. Vui lòng kiểm tra biến môi trường API key.",
+    "ts": 1761815135377
+  },
+  {
+    "sender": "user",
+    "text": "Ki?m tra cu?i: d� run update-env.ps1",
+    "ts": 1761815156086
+  },
+  {
+    "sender": "bot",
+    "text": "Lỗi server: Lỗi cấu hình API của dịch vụ chat. Vui lòng kiểm tra biến môi trường API key.",
+    "ts": 1761815156220
+  },
+  {
+    "sender": "user",
+    "text": "Recheck: ki?m tra k?t n?i",
+    "ts": 1761815236901
+  },
+  {
+    "sender": "bot",
+    "text": "Lỗi server: Lỗi cấu hình API của dịch vụ chat. Vui lòng kiểm tra biến môi trường API key.",
+    "ts": 1761815237039
+  },
+  {
+    "sender": "user",
+    "text": "Recheck: ki?m tra k?t n?i",
+    "ts": 1761815266150
+  },
+  {
+    "sender": "bot",
+    "text": "Lỗi server: Lỗi cấu hình API của dịch vụ chat. Vui lòng kiểm tra biến môi trường API key.",
+    "ts": 1761815266361
+  },
+  {
+    "sender": "user",
+    "text": "Test after preferring OpenAI",
+    "ts": 1761815406741
+  },
+  {
+    "sender": "bot",
+    "text": "Lỗi server: Lỗi cấu hình API của dịch vụ chat. Vui lòng kiểm tra biến môi trường API key.",
+    "ts": 1761815406964
+  },
+  {
+    "sender": "user",
+    "text": "Test after preferring OpenAI",
+    "ts": 1761815467830
+  },
+  {
+    "sender": "bot",
+    "text": "Lỗi server: Lỗi cấu hình API của dịch vụ chat. Vui lòng kiểm tra biến môi trường API key.",
+    "ts": 1761815468042
+  },
+  {
+    "sender": "user",
+    "text": "Xin ch�o  ki?m tra OpenAI",
+    "ts": 1761815783147
+  },
+  {
+    "sender": "bot",
+    "text": "Lỗi server: Lỗi cấu hình API của dịch vụ chat. Vui lòng kiểm tra biến môi trường API key.",
+    "ts": 1761815783396
+  }
+]

@@ -63,22 +63,22 @@
 }
 /* Book Appointment Button */
 .ba-appointment-btn {
-    padding: 18px 24px;
-    color: white;
-    border: 1px solid transparent;
+    padding: 14px 28px;
+    color: var(--surface);
+    border: 0;
     border-radius: 50px;
     outline: transparent;
-    background-color: #1A8EFD;
+    background: linear-gradient(90deg,var(--brand-500),var(--brand-600));
     font-size: 20px;
     font-family: 'Rubik', sans-serif;
-    letter-spacing: .8px;
+    letter-spacing: .6px;
     cursor: pointer;
-    transition: all .4s ease;
+    transition: transform .12s ease, box-shadow .12s ease;
+    display:inline-flex; align-items:center; gap:10px; box-shadow:0 10px 28px rgba(11,110,224,0.12);
 }
 .ba-appointment-btn:hover {
-    color: #1A8EFD;
-    background-color: transparent;
-    border: 1px solid #1A8EFD;
+    transform: translateY(-2px);
+    box-shadow:0 18px 44px rgba(11,110,224,0.16);
 }
 /* Responsive */
 @media screen and (max-width: 1000px) {

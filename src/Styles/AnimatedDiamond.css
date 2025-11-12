@@ -1,0 +1,71 @@
+.animated-diamond-root{
+  --rx: 0deg;
+  --ry: 0deg;
+  width: 360px;
+  max-width: 96%;
+  height: auto;
+  perspective: 900px;
+  margin: 0 auto;
+  position: relative;
+  touch-action: none;
+}
+
+.animated-diamond-root .ad-inner{
+  transition: transform 400ms cubic-bezier(.2,.9,.3,1), box-shadow 300ms;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  border-radius: 18px;
+  overflow: visible;
+  display: block;
+}
+
+.animated-diamond-root .ad-img{
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  transition: transform 400ms cubic-bezier(.2,.9,.3,1);
+  will-change: transform;
+  transform-origin: center;
+  box-shadow: 0 12px 30px rgba(9,30,66,0.12);
+}
+
+.animated-diamond-root .ad-frame,
+.animated-diamond-root .ad-frame-2{
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  width: 86%;
+  height: 86%;
+  border-radius: 22px;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.animated-diamond-root .ad-frame{
+  border: 2px solid rgba(0,123,255,0.09);
+  box-shadow: 0 8px 24px rgba(3, 102, 214, 0.06);
+  filter: blur(0.4px);
+  transition: transform 600ms cubic-bezier(.2,.9,.3,1);
+}
+
+.animated-diamond-root .ad-frame-2{
+  width: 72%;
+  height: 72%;
+  border: 1px solid rgba(0,123,255,0.06);
+  transform: translate(-50%, -50%) rotate(45deg) scale(0.94);
+  opacity: 0.9;
+}
+
+.animated-diamond-root:hover .ad-img{
+  transform: translateZ(18px) scale(1.015) rotateZ(-1deg);
+}
+
+.animated-diamond-root:active .ad-img{
+  transform: translateZ(4px) scale(0.995) rotateZ(0deg);
+}
+
+@media (max-width: 640px){
+  .animated-diamond-root{ width: 260px; }
+}

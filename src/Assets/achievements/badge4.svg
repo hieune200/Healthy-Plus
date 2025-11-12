@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="140" viewBox="0 0 120 140">
+  <defs>
+    <linearGradient id="g4" x1="0" x2="1">
+      <stop offset="0" stop-color="#FFF59D"/>
+      <stop offset="1" stop-color="#FFD54F"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="140" rx="12" fill="#fff" />
+  <g transform="translate(24,18)">
+    <circle cx="36" cy="36" r="34" fill="url(#g4)" stroke="#c69c00" stroke-width="3" />
+    <text x="36" y="42" font-size="14" font-weight="700" text-anchor="middle" fill="#c69c00">AWD</text>
+    <polygon points="12,76 24,56 48,56 60,76" fill="#ffe08a" stroke="#c69c00" />
+  </g>
+</svg>

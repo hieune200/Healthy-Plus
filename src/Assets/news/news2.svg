@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+  <rect width="100%" height="100%" rx="12" fill="#fff" />
+  <g transform="translate(20,18)">
+    <rect x="0" y="0" width="360" height="140" rx="10" fill="#eaf9f8"/>
+    <g transform="translate(16,16)" fill="#0b6770">
+      <rect x="0" y="0" width="120" height="80" rx="6" fill="#fff"/>
+      <rect x="140" y="0" width="180" height="14" rx="6" fill="#fff"/>
+      <rect x="140" y="28" width="120" height="10" rx="6" fill="#fff"/>
+    </g>
+  </g>
+  <text x="20" y="220" font-family="Inter, Arial" font-size="12" fill="#07586a">Health Plus — Screening</text>
+</svg>

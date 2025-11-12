@@ -1,0 +1,135 @@
+.patient-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.main-content {
+  flex: 1;
+  padding: 2rem 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Header style enhancements */
+.navbar-section {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.header-profile-container {
+  position: relative;
+}
+
+.header-profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: rgba(3, 102, 214, 0.08);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--brand-600);
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.header-profile:hover {
+  background: rgba(3, 102, 214, 0.15);
+}
+
+.profile-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 200px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  padding: 8px 0;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+
+.profile-dropdown-menu button {
+  width: 100%;
+  padding: 10px 16px;
+  text-align: left;
+  background: none;
+  border: none;
+  font-size: 14px;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.profile-dropdown-menu button:hover {
+  background: rgba(3, 102, 214, 0.08);
+  color: var(--brand-600);
+}
+
+.profile-dropdown-menu button:last-child {
+  border-top: 1px solid #eee;
+  margin-top: 4px;
+  color: #dc2626;
+}
+
+.profile-dropdown-menu button:last-child:hover {
+  background: rgba(220, 38, 38, 0.08);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.profile-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--brand-500), var(--brand-600));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* Language toggle button polish */
+.lang-toggle {
+  height: 36px;
+  min-width: 48px;
+  transition: all 0.2s ease;
+}
+
+.lang-toggle:active {
+  transform: scale(0.96);
+}
+
+/* Consultation button enhancement */
+.navbar-btn {
+  padding: 8px 20px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.navbar-btn svg {
+  font-size: 16px;
+}

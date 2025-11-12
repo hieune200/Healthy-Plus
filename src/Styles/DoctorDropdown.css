@@ -1,0 +1,126 @@
+.doctor-dropdown {
+  width: 360px;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.doctor-dropdown .profile-dropdown-header {
+  padding: 24px;
+  background: linear-gradient(135deg, var(--brand-50) 0%, var(--brand-100) 100%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.doctor-avatar-wrapper {
+  position: relative;
+  width: 64px;
+  height: 64px;
+}
+
+.doctor-status-badge {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid white;
+}
+
+.doctor-status-badge.online {
+  background-color: #22C55E;
+}
+
+.doctor-status-badge.offline {
+  background-color: #6B7280;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background: rgba(0, 0, 0, 0.06);
+  margin: 8px 0;
+}
+
+.dropdown-section {
+  padding: 4px;
+}
+
+.dropdown-icon {
+  width: 16px;
+  height: 16px;
+  opacity: 0.7;
+  color: var(--brand-600);
+}
+
+.doctor-dropdown .dropdown-username {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--brand-900);
+  margin-bottom: 4px;
+}
+
+.doctor-dropdown .dropdown-speciality {
+  font-size: 14px;
+  color: var(--brand-600);
+  margin-bottom: 4px;
+}
+
+.doctor-dropdown .dropdown-id {
+  font-size: 13px;
+  color: var(--brand-500);
+  opacity: 0.8;
+}
+
+.doctor-dropdown .dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  color: var(--brand-700);
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.doctor-dropdown .dropdown-item:hover {
+  background: var(--brand-50);
+  color: var(--brand-600);
+}
+
+.doctor-dropdown .dropdown-item:hover .dropdown-icon {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.doctor-dropdown .dropdown-logout {
+  color: #DC2626;
+}
+
+.doctor-dropdown .dropdown-logout:hover {
+  background: rgba(220, 38, 38, 0.1);
+  color: #DC2626;
+}
+
+.doctor-dropdown .dropdown-logout:hover .dropdown-icon {
+  color: #DC2626;
+}
+
+.profile-dropdown-content {
+  max-height: calc(100vh - 300px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--brand-200) transparent;
+}
+
+.profile-dropdown-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.profile-dropdown-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.profile-dropdown-content::-webkit-scrollbar-thumb {
+  background-color: var(--brand-200);
+  border-radius: 3px;
+}

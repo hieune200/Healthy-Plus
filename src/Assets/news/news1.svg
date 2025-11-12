@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0" stop-color="#e6f3ff"/>
+      <stop offset="1" stop-color="#f0fbff"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" rx="12" fill="url(#g)" />
+  <g transform="translate(28,28)" fill="#0f7580">
+    <rect x="0" y="0" width="120" height="80" rx="8" fill="#ffffff" opacity="0.9"/>
+    <rect x="140" y="0" width="220" height="20" rx="6" fill="#ffffff" opacity="0.9"/>
+    <rect x="140" y="34" width="180" height="12" rx="6" fill="#ffffff" opacity="0.85"/>
+    <circle cx="60" cy="140" r="28" fill="#ffffff" opacity="0.95"/>
+  </g>
+  <text x="20" y="220" font-family="Inter, Arial" font-size="12" fill="#07586a">Health Plus — News</text>
+</svg>

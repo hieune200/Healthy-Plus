@@ -2,8 +2,10 @@ import React from "react";
 import "../Styles/Footer.css";
 import SubscribeNewsletter from "./SubscribeNewsletter";
 import { Link } from "react-router-dom";
+import { useTranslation } from 'react-i18next';
 
 function Footer() {
+  const { t } = useTranslation();
   return (
     <div className="footer-section">
       <div className="footer-container">
@@ -13,9 +15,7 @@ function Footer() {
               Health <span className="ft-sign">+</span>
             </p>
             <p className="ft-description">
-              Talk to online doctors and get medical advice, online
-              prescriptions, refills and medical notes within minutes. On-demand
-              healthcare services at your fingertips.
+              {t('ft_description')}
             </p>
           </div>
 
@@ -23,63 +23,63 @@ function Footer() {
         </div>
 
         <div className="ft-list">
-          <p className="ft-list-title">Services</p>
+          <p className="ft-list-title">{t('services')}</p>
           <ul className="ft-list-items">
             <li>
-              <a href="#services">Emergency Care</a>
+              <a href="#services">{t('ft_service_emergency')}</a>
             </li>
             <li>
-              <a href="#services">Heart Disease</a>
+              <a href="#services">{t('ft_service_cardiology')}</a>
             </li>
             <li>
-              <a href="#services">Dental Care</a>
+              <a href="#services">{t('ft_service_dental')}</a>
             </li>
             <li>
-              <a href="#services">Prescription</a>
+              <a href="#services">{t('ft_service_prescriptions')}</a>
             </li>
             <li>
-              <a href="#services">Insights for doctors</a>
+              <a href="#services">{t('ft_service_for_doctors')}</a>
             </li>
           </ul>
         </div>
 
         <div className="ft-list">
-          <p className="ft-list-title">Legal</p>
+          <p className="ft-list-title">{t('legal')}</p>
           <ul className="ft-list-items">
             <li>
-              <Link to={"/legal"}>General Info</Link>
+              <Link to={"/legal"}>{t('legal_info')}</Link>
             </li>
             <li>
-              <Link to={"/legal"}>Privacy Policy</Link>
+              <Link to={"/legal"}>{t('privacy_policy')}</Link>
             </li>
             <li>
-              <Link to={"/legal"}>Terms of Services</Link>
+              <Link to={"/legal"}>{t('terms_of_service')}</Link>
             </li>
             <li>
-              <Link to={"/legal"}>Consultations</Link>
+              <Link to={"/legal"}>{t('consultation')}</Link>
             </li>
             <li>
-              <Link to={"/legal"}>How it Works</Link>
+              <Link to={"/legal"}>{t('how_it_works')}</Link>
             </li>
           </ul>
         </div>
 
         <div className="ft-list" id="contact">
-          <p className="ft-list-title">Talk To Us</p>
+          <p className="ft-list-title">{t('contact')}</p>
           <ul className="ft-list-items">
             <li>
               <a href="mailto:support@healthplus.com">support@healthplus.com</a>
             </li>
             <li>
               <a href="mailto:appointment@healthplus.com">
-                appointment@healthplus.com
+                nvhieu.20it10@vku.udn.vn
               </a>
             </li>
             <li>
-              <a href="tel:+022 5454 5252">+022 5454 5252</a>
+              <a href="tel:+022 5454 5252">+0869 600 976</a>
             </li>
             <li>
-              <a href="tel:+022 2326 6232">+022 2326 6232</a>
+              <a href="tel:+022 2326 6232">+0356 361 371 </a>
             </li>
           </ul>
         </div>

@@ -1,0 +1,138 @@
+.doctor-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.doctor-navbar {
+  background-color: #1a237e;
+}
+
+.doctor-navbar .navbar-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.doctor-portal {
+  font-size: 1rem;
+  color: #90caf9;
+  margin-left: 0.5rem;
+  font-weight: normal;
+}
+
+.doctor-navbar .navbar-links {
+  color: #fff;
+}
+
+.doctor-navbar .navbar-links.active {
+  color: #90caf9;
+  border-bottom: 2px solid #90caf9;
+}
+
+.doctor-navbar .navbar-user-btn {
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+.doctor-navbar .navbar-avatar,
+.doctor-navbar .navbar-avatar-fallback {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #90caf9;
+  color: #1a237e;
+}
+
+.doctor-navbar .dropdown-avatar,
+.doctor-navbar .dropdown-avatar-fallback {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #90caf9;
+  color: #1a237e;
+}
+
+.doctor-navbar .profile-dropdown {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 0.5rem;
+  min-width: 200px;
+  z-index: 1000;
+}
+
+.doctor-navbar .dropdown-speciality {
+  color: #666;
+  font-size: 0.875rem;
+}
+
+.doctor-content {
+  flex: 1;
+  padding: 2rem;
+  background-color: #f5f5f5;
+}
+
+.doctor-footer {
+  background-color: #1a237e;
+  color: #fff;
+  padding: 1rem 2rem;
+}
+
+.doctor-footer .ft-copyright {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.doctor-footer .ft-social-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.doctor-footer .footer-link {
+  color: #90caf9;
+  text-decoration: none;
+}
+
+.doctor-footer .footer-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .doctor-navbar .navbar-items {
+    display: none;
+  }
+
+  .doctor-footer .ft-copyright {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .doctor-footer .ft-social-links {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}

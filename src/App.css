@@ -11,14 +11,111 @@ html {
     scroll-behavior: smooth;
 }
 
+:root{
+    /* Primary brand colors (updated to blue from design) */
+    --brand-500: #1E8FFD; /* lighter blue */
+    --brand-600: #0B6EE0; /* darker blue */
+    --muted: #6b7280;
+    --bg: #f7fbfb;
+    --surface: #ffffff;
+    --max-width: 1100px;
+}
+
+/* overlay gradient stops (use rgba for translucency) */
+:root{
+    --overlay-top: rgba(11,110,224,0.12);
+    --overlay-mid: rgba(11,110,224,0.68);
+    --overlay-bottom: rgba(11,110,224,0.85);
+}
+
+body{
+    font-family: 'Rubik', 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    color: #0f172a;
+    background: var(--bg);
+    line-height: 1.55;
+    font-size: 16px;
+}
+
 /* Custom Scroll Bar */
 ::-webkit-scrollbar {
     width: 8px;
 }
+
+/* Global button styles (primary variant matching site CTAs) */
+.btn { display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border-radius:10px; border:0; cursor:pointer; font-weight:700; font-size:14px; text-decoration:none; }
+.btn-primary { background: linear-gradient(90deg,var(--brand-500),var(--brand-600)); color: var(--surface); box-shadow: 0 10px 26px rgba(11,110,224,0.12); }
+.btn-primary:hover, .btn-primary:focus { transform: translateY(-2px); filter: brightness(.98); box-shadow: 0 14px 36px rgba(11,110,224,0.12); }
+.btn-primary:focus { outline: 3px solid rgba(30,120,240,0.12); outline-offset: 2px; }
+
+/* chevron icon appended to primary buttons via pseudo-element */
+.btn-primary::after { content: ''; display:inline-block; width:14px; height:14px; margin-left:6px; background-repeat:no-repeat; background-position:center; background-size:14px 14px; }
+.btn-primary.btn-with-icon::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l6 6-6 6' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+
+/* smaller secondary outline (used where needed) */
+.btn-outline { background: transparent; border:1px solid rgba(15,35,45,0.06); color: #07343a; }
+.btn-outline:hover, .btn-outline:focus { background: linear-gradient(90deg,var(--brand-500),var(--brand-600)); color:var(--surface); border-color: transparent; }
+
 ::-webkit-scrollbar-track {
     background-color: #FFFFFF;
 }
 ::-webkit-scrollbar-thumb {
-    background-color: #1A8EFD;
+    background-color: var(--brand-500);
     border-radius: 4rem;
 }
+
+/* Force svg shapes to inherit color (keeps star and icon colors consistent) */
+svg path,
+svg polygon,
+svg circle,
+svg rect {
+    fill: currentColor !important;
+    stroke: currentColor !important;
+}
+
+/* --- Disable decorative pseudo-elements that may create visible artifacts ---
+   Disable the most likely offenders site-wide to remove leftover visuals/artifacts.
+   These selectors correspond to decorative ::before/::after rules used across
+   component CSS files (doctors, doctor detail, value hero, etc.). */
+.doctor-section::after,
+.doctor-detail::before,
+.value-hero::before,
+.value-hero::after,
+.service-tile .tile-hover:before,
+.info-title span::before,
+.dt-title span::before,
+.ba-title span::before,
+.about-title span::before {
+    content: none !important;
+    display: none !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+/* Accessibility: visually hidden but available to screen readers */
+.sr-only{ position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0 }
+
+/* Utility container to center content */
+.container{ max-width:var(--max-width); margin:0 auto; padding:0 20px; }
+
+/* Reusable card surface */
+.card{ background:var(--surface); border-radius:12px; box-shadow:0 8px 24px rgba(8,32,40,0.06); padding:20px; }
+
+/* Simple typographic scale for headings */
+h1,h2,h3{ color:#072030; line-height:1.15; margin-bottom:12px }
+h1{ font-size:2rem; font-weight:800 }
+h2{ font-size:1.5rem; font-weight:700 }
+
+/* Form and input styles */
+.input, input, textarea, select{ width:100%; padding:12px 14px; border-radius:10px; border:1px solid rgba(15,35,45,0.06); background:#fff; font-size:15px; transition:box-shadow .15s, transform .12s }
+input:focus, textarea:focus, select:focus{ box-shadow:0 6px 18px rgba(30,110,224,0.08); border-color:var(--brand-500); outline:none; transform:translateY(-1px) }
+.form-label{ display:block; margin-bottom:6px; font-weight:600; color:#0f172a }
+
+/* Small utilities */
+.kicker{ color:var(--muted); font-size:13px }
+.lead{ font-size:18px; color:#0b2740 }
+
+/* Minor responsive adjustments */
+@media (max-width:720px){ .container{ padding:0 16px } .card{ padding:16px } h1{ font-size:1.6rem } }
+

@@ -1,20 +1,28 @@
 import React, { useEffect, useState } from "react";
+import { useTranslation } from 'react-i18next';
 import Doctor from "../Assets/doctor-picture.png";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCalendarCheck, faAngleUp } from "@fortawesome/free-solid-svg-icons";
+import { faCalendarCheck, faAngleUp, faPhone } from "@fortawesome/free-solid-svg-icons";
 import { useNavigate  } from "react-router-dom";
 import "../Styles/Hero.css";
 
 function Hero() {
   const navigate = useNavigate();
   const [goUp, setGoUp] = useState(false);
+  const { t } = useTranslation();
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleBookAppointmentClick = () => {
+    // primary booking CTA — navigate to appointment flow
     navigate("/appointment");
+  };
+
+  const handleContactClick = () => {
+    // secondary CTA — open contact page
+    navigate("/contact");
   };
 
   useEffect(() => {
@@ -36,36 +44,42 @@ function Hero() {
     <div className="section-container">
       <div className="hero-section">
         <div className="text-section">
-          <p className="text-headline">❤️ Health comes first</p>
-          <h2 className="text-title">
-            Find your Doctor and make an Appointments
-          </h2>
+          <p className="text-headline">❤️ {t('patients_served')}</p>
+          <h2 className="text-title">{t('book_appointment')}</h2>
           <p className="text-descritpion">
-            Talk to online doctors and get medical advice, online prescriptions,
-            refills and medical notes within minutes. On-demand healthcare
-            services at your fingertips.
+            {t('consultation')} {t('contact')}
           </p>
-          <button
-            className="text-appointment-btn"
-            type="button"
-            onClick={handleBookAppointmentClick}
-          >
-            <FontAwesomeIcon icon={faCalendarCheck} /> Book Appointment
-          </button>
+          <div className="hero-ctas">
+            <button
+              className="text-appointment-btn"
+              type="button"
+              onClick={handleBookAppointmentClick}
+            >
+              <FontAwesomeIcon icon={faCalendarCheck} /> {t('book_appointment')}
+            </button>
+
+            <button
+              className="text-contact-btn"
+              type="button"
+              onClick={handleContactClick}
+            >
+              <FontAwesomeIcon icon={faPhone} /> {t('contact')}
+            </button>
+          </div>
           <div className="text-stats">
             <div className="text-stats-container">
               <p>145k+</p>
-              <p>Receive Patients</p>
+                  <p>{t('patients_served')}</p>
             </div>
 
             <div className="text-stats-container">
               <p>50+</p>
-              <p>Expert Doctors</p>
+        <p>{t('doctors_count')}</p>
             </div>
 
             <div className="text-stats-container">
               <p>10+</p>
-              <p>Years of Experience</p>
+        <p>{t('years_experience')}</p>
             </div>
           </div>
         </div>
@@ -79,7 +93,7 @@ function Hero() {
         onClick={scrollToTop}
         className={`scroll-up ${goUp ? "show-scroll" : ""}`}
       >
-        <FontAwesomeIcon icon={faAngleUp} />
+            <FontAwesomeIcon icon={faAngleUp} />
       </div>
     </div>
   );

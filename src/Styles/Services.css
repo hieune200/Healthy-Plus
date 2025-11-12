@@ -1,0 +1,146 @@
+.services-page { padding: 40px 16px; }
+.services-page .container { max-width: 1200px; margin: 0 auto; }
+
+/* Full-width hero info strip (hotline / hours / address) */
+.hero-info-strip{ width:100%; /* teal gradient per screenshot example */ background: linear-gradient(90deg,#10b6a8,#0b79d0); color:#fff; padding:8px 0; box-shadow: 0 4px 18px rgba(3,115,206,0.06); }
+.hero-info-strip .hero-info{ display:flex; gap:18px; justify-content:space-between; align-items:center; max-width:1200px; margin:0 auto; padding:0 14px; }
+.hero-info-strip .info-panel{ display:flex; gap:12px; align-items:center; min-width:0; flex:1 1 0 }
+.hero-info-strip .info-panel.left, .hero-info-strip .info-panel.info-right{ flex:1 1 0 }
+.hero-info-strip .info-panel.info-center{ flex:1.2 1 0 }
+.hero-info-strip .info-icon{ width:50px; height:50px; min-width:50px; border-radius:50%; display:flex; align-items:center; justify-content:center; background: rgba(255,255,255,0.06); box-shadow: 0 8px 20px rgba(11,110,224,0.06); position:relative }
+.hero-info-strip .info-icon::after{ content:''; position:absolute; width:78px; height:78px; border-radius:50%; left:50%; top:50%; transform:translate(-50%,-50%); background: radial-gradient(rgba(255,255,255,0.02), rgba(255,255,255,0)); pointer-events:none }
+.hero-info-strip .info-label{ font-size:11px; font-weight:700; opacity:0.95; letter-spacing:0.8px; text-transform:uppercase }
+.hero-info-strip .info-value{ font-size:20px; font-weight:800; margin-top:4px; letter-spacing:-0.3px }
+.hero-info-strip .info-sub{ display:block; font-size:12px; font-weight:600; opacity:0.95; margin-top:4px }
+.hero-info-strip .info-center{ text-align:center }
+.hero-info-strip .info-center .info-value{ font-size:30px; line-height:1; font-weight:900 }
+.hero-info-strip .info-right{ text-align:right }
+.hero-info-strip .info-copy{ display:flex; flex-direction:column; align-items:flex-start }
+.hero-info-strip .info-panel.info-center .info-copy{ align-items:center }
+
+@media (max-width:900px){
+	.hero-info-strip .hero-info{ flex-direction:column; gap:12px; align-items:flex-start }
+	.hero-info-strip .info-right, .hero-info-strip .info-center{ text-align:left }
+	.hero-info-strip .info-icon{ width:48px; height:48px; min-width:48px }
+	.hero-info-strip .info-value{ font-size:18px }
+	.hero-info-strip .info-center .info-value{ font-size:28px }
+}
+
+/* intro hero image for services page - rounded with soft blue gradient overlay and inner white info cards */
+.services-intro {
+	margin-top: 8px;
+	margin-bottom: 20px;
+	max-height: 340px;
+	height: 340px;
+	overflow: hidden;
+	border-radius:20px;
+	position:relative;
+	background:#eaf6ff;
+}
+.services-intro img{
+	width:100%;
+	height:100%;
+	object-fit:cover;
+	display:block;
+	border-radius:20px;
+	-webkit-filter:brightness(.92) contrast(.98);
+	filter:brightness(.92) contrast(.98);
+}
+.services-intro::before{
+	/* blue gradient overlay */
+	content: '';
+	position: absolute;
+	left:0; right:0; top:0; bottom:0;
+	background: linear-gradient(180deg, rgba(3,115,206,0.42) 0%, rgba(3,115,206,0.28) 36%, rgba(3,115,206,0.14) 68%, rgba(3,115,206,0.06) 100%);
+	mix-blend-mode: overlay;
+	pointer-events:none;
+}
+
+/* content container inside hero (if markup includes it) - positions copy and white cards */
+.services-intro .hero-content{ position:absolute; left:28px; right:28px; top:24px; bottom:24px; display:flex; flex-direction:column; justify-content:space-between; z-index:2; color:#fff; }
+.services-intro .hero-copy p{ font-size:20px; line-height:1.45; max-width:760px; margin:0 0 10px 0; font-weight:500; }
+.services-intro .hero-cards{ display:flex; gap:14px; flex-wrap:wrap; align-items:flex-end; }
+.services-intro .hero-card{ background: rgba(255,255,255,0.95); color:#0b2633; padding:14px 18px; border-radius:14px; box-shadow: 0 10px 30px rgba(12,30,55,0.06); display:flex; align-items:center; gap:12px; min-width:220px; }
+.services-intro .hero-card .icon-circle{ width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; background: linear-gradient(180deg, rgba(4,137,196,0.12), rgba(4,137,196,0.06)); }
+.services-intro .hero-card .card-label{ font-weight:700; color:#0b2a3a; }
+.services-intro .hero-card.note{ min-width:120px; }
+
+/* Contact/info row styling — make phone/email rows evenly aligned */
+.services-intro .hero-card.contact-row,
+.hero-card.contact-row,
+.contact-info,
+.contact-row {
+	display:flex;
+	align-items:center;
+	gap:14px;
+	background: rgba(250,252,255,0.98);
+	padding:12px 16px;
+	border-radius:12px;
+	box-shadow: 0 8px 20px rgba(10,28,45,0.04);
+}
+.services-intro .hero-card.contact-row .contact-label,
+.contact-row .contact-label{ font-weight:700; color:#0b2a3a; white-space:nowrap; }
+.services-intro .hero-card.contact-row .contact-link,
+.contact-row .contact-link{ color:var(--brand-500); font-weight:600; text-decoration:none; }
+.services-intro .hero-card.contact-row .contact-sep,
+.contact-row .contact-sep{ color:#9aa6b2; margin:0 6px; }
+.services-intro .hero-card.contact-row .contact-icon,
+.contact-row .contact-icon{ width:36px; height:36px; display:flex; align-items:center; justify-content:center; border-radius:50%; background: linear-gradient(180deg, rgba(4,137,196,0.10), rgba(4,137,196,0.04)); }
+
+/* Ensure long email/phone wrap gracefully without breaking the layout */
+.contact-row .contact-link{ max-width:520px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+
+/* When hovering the intro image, hide language / phone UI elements so only note (ghi chú) remains visible */
+.services-intro:hover .lang-toggle,
+.services-intro:hover .lang-label,
+.services-intro:hover .doctors-languages,
+.services-intro:hover .info-value,
+.services-intro:hover .contact-icon,
+.services-intro:hover .contact-phone,
+.services-intro:hover .ap-phone,
+.services-intro:hover input[name="phone"],
+.services-intro:hover label[for="phone"],
+.services-intro:hover .ap_label_phone,
+.services-intro:hover .phone,
+.services-intro:hover .dt-book-btn,
+.services-intro:hover .tile-meta,
+.services-intro:hover .ap_label_note {
+	display: none !important;
+}
+
+/* keep note lines visible if they use the .note or .ap_label_note classes or hero-card.note */
+.services-intro .note,
+.services-intro .ap_label_note,
+.services-intro .note-line,
+.services-intro .hero-card.note { display: block !important; }
+
+/* top tiles */
+.services-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 20px; }
+.service-tile { display:flex; flex-direction:column; align-items:center; text-align:center; padding:26px 18px; background: #fff; border-radius:14px; box-shadow: 0 12px 30px rgba(8,24,40,0.06); text-decoration:none; color:inherit; min-height:260px; }
+.service-tile .tile-icon { width:110px; height:110px; display:flex; align-items:center; justify-content:center; margin-bottom:14px; border-radius:18px; background: linear-gradient(180deg, rgba(3,115,206,0.08), rgba(3,115,206,0.02)); box-shadow: 0 10px 22px rgba(3,55,85,0.04); }
+.service-tile .tile-icon img{ width:88px; height:88px; object-fit:contain; }
+.service-tile .tile-title{ color: #0b2a3a; font-size:20px; font-weight:800; margin-bottom:6px; margin-top:4px }
+.service-tile .tile-meta{ color:#63707a; font-size:14px; }
+.service-tile .tile-tags{ display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; justify-content:center; }
+.service-tile .tile-tag{ background: #f3f7fb; color:#254a66; padding:8px 12px; border-radius:999px; font-weight:600; font-size:13px }
+
+/* Keep hover lift but softer */
+.service-tile{ position:relative; overflow:visible; transition: transform .28s cubic-bezier(.2,.9,.2,1), box-shadow .28s ease; }
+.service-tile:hover{ transform: translateY(-8px); box-shadow: 0 22px 48px rgba(12,30,45,0.10); }
+.service-tile .tile-hover{ display:none !important; }
+
+/* provide an actions area that sticks to bottom so CTAs align */
+.service-tile .tile-actions{ margin-top:auto; width:100%; display:flex; justify-content:center; gap:12px; padding-top:8px; }
+
+/* lists section */
+.services-lists { display:grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 40px; }
+.services-lists .lists-col h3{ color:var(--brand-500); font-size:20px; margin-bottom:12px; }
+.services-lists ul{ list-style:none; padding:0; margin:0; }
+.services-lists li{ margin: 8px 0; color:#4b4b4b; position:relative; padding-left:18px; }
+.services-lists li:before{ content:''; width:8px; height:8px; background:#2fb97b; display:inline-block; position:absolute; left:0; top:9px; border-radius:2px; }
+
+@media (max-width:1100px){ .services-tiles { grid-template-columns: repeat(3,1fr); } .services-lists{ grid-template-columns: repeat(2,1fr);} }
+@media (max-width:900px){ .services-tiles { grid-template-columns: repeat(2,1fr); } .services-lists{ grid-template-columns: 1fr;} }
+@media (max-width:650px){ .services-intro{ height:260px; max-height:260px } .services-tiles { grid-template-columns: 1fr; } .services-intro .hero-copy p{ font-size:16px } }
+
